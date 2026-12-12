@@ -13,4 +13,4 @@ Sitio estático (HTML, CSS y JavaScript, sin instalación). Español e inglés.
 ## Estado
 Vista previa. El formulario aún no envía nada. El botón de WhatsApp ya apunta a +57 310 324 2302.
 Los textos "por confirmar" se completarán con datos verificados por el maestro.
-Los clips de la portada son de archivo. No está lista para publicación definitiva.
+Los clips de la portada son de archivo; confirmar su licencia antes de publicar. No está lista para publicación definitiva.
