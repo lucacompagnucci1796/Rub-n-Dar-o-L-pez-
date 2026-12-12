@@ -273,13 +273,20 @@ h1.hero-tag{line-height:1.3}
 .ficha{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.4rem;font-size:.9rem}.ficha dt{color:var(--sage)}.ficha dd{margin:0}
 @media (max-width:980px){.work,.work.flip{grid-template-columns:1fr;gap:1.8rem}.work.flip .main{order:0}.detail{max-width:70%}}
 @media (max-width:560px){.hero::before{background:radial-gradient(ellipse 95% 48% at 50% 55%,rgba(6,8,5,.78),rgba(6,8,5,.3) 80%),linear-gradient(to bottom,rgba(6,8,5,.6),transparent 30%,transparent 72%,var(--night))}.hero .hero-sub{color:var(--ivory)}.hero-name{font-size:1.25rem}.hero-logo{height:min(42svh,340px)}}
+/* nombre junto a la roseta */
+.top a[href="#inicio"]{display:flex;align-items:center;gap:.7rem;min-width:0}
+.name{display:block;flex:none;width:clamp(112px,32vw,168px);height:auto;opacity:0;transition:opacity .6s}
+.top.solid .name{opacity:1}
+.wa svg{width:22px;height:22px}
+@media (min-width:981px) and (max-width:1320px){.name{width:118px}nav ul{gap:.9rem}nav a{letter-spacing:.14em;white-space:nowrap}.top .wrap{gap:.8rem}}
+@media (max-width:360px){.name{width:96px}.top .tools{gap:.6rem}}
 </style>
 
 </head>
 <body>
 <header class="top" id="top">
   <div class="wrap">
-    <a href="#inicio" aria-label="Rubén López, inicio"><img class="mark" src="mark.svg" alt="Rubén López Vitralista"></a>
+    <a href="#inicio" aria-label="Rubén López, inicio"><img class="mark" src="mark.svg" alt="Rubén López Vitralista"><img class="name" src="nombre.svg" alt=""></a>
     <nav aria-label="Principal"><ul>
       <li><a href="#presentacion" data-en="About">Presentación</a></li>
       <li><a href="#editorial" data-en="The art">El vitral</a></li>
@@ -515,7 +522,7 @@ h1.hero-tag{line-height:1.3}
 </footer>
 
 <a class="wa" id="wa" href="https://wa.me/573103242302" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   <span>WhatsApp</span>
 </a>
 <div class="preview" data-en="Preview · provisional content">Vista previa · contenido provisional</div>
