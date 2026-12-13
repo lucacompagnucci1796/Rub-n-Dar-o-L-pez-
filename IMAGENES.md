@@ -1,4 +1,4 @@
-# Imágenes provisionales (maqueta v7)
+# Imágenes provisionales (maqueta v11)
 
 Ninguna es obra ni taller de Rubén. Se cargan desde Pexels y Wikimedia Commons; para guardarlas en el proyecto: `python3 descargar_imagenes.py`. En `index.html` se identifican con `data-prov`.
 
@@ -9,7 +9,6 @@ Ninguna es obra ni taller de Rubén. Se cargan desde Pexels y Wikimedia Commons;
 | corte | Proceso · 3 Corte | Corte de vidrio en mesa de trabajo | Antoni Shkraba | [Pexels License](https://www.pexels.com/license/) | [página](https://www.pexels.com/photo/close-up-of-a-woman-working-with-wood-6768443/) | Corte de una pieza en el taller de Rubén |
 | pintura | Proceso · 4 Pintura | Colores para pintar sobre vidrio | Hans Bernhard (Schnobby) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [página](https://commons.wikimedia.org/wiki/File:Stained_glass_colours.jpg) | Rubén pintando un rostro sobre vidrio, con sus pinceles (prioridad 1) |
 | soldadura | Proceso · 5 Ensamblaje | Soldadura de un panel emplomado | Hans Bernhard (Schnobby) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [página](https://commons.wikimedia.org/wiki/File:Soldering.JPG) | Ensamblaje y soldadura en el taller de Rubén |
-| reflejos | El arte del vitral | Reflejos de vitrales sobre columnas de una catedral | Autor indicado en la página de Pexels | [Pexels License](https://www.pexels.com/license/) | [página](https://www.pexels.com/photo/colorful-stained-glass-reflection-in-cathedral-30363709/) | Reflejos de color de una obra de Rubén sobre muro o suelo |
 
 - Pexels License: uso gratuito, atribución no obligatoria.
 - CC BY-SA 3.0: exige crédito, enlace a la licencia e indicar cambios (aquí solo se recortan en pantalla).
