@@ -1,16 +1,18 @@
-# Rubén Darío López · Vitralista (vista previa)
+# Rubén Darío López · Vitralista — MAQUETA v6 (no publicada)
 
 Sitio estático (HTML, CSS y JavaScript, sin instalación). Español e inglés.
 
-## Publicar con GitHub Pages
-1. En GitHub crea un repositorio nuevo (por ejemplo `ruben-lopez-vitralista`).
-2. Sube TODOS los archivos de esta carpeta a la raíz del repositorio (incluido `.nojekyll`).
-3. Ve a **Settings → Pages**.
-4. En **Source** elige **Deploy from a branch**, rama **main**, carpeta **/ (root)** y guarda.
-5. En uno o dos minutos el enlace aparece arriba en la misma pantalla:
-   `https://TU-USUARIO.github.io/ruben-lopez-vitralista/`
+## Qué cambió respecto a la v5
+- Nueva sección "Proyectos en iglesias" en la página principal (menú: Iglesias).
+- Nueva página `proyecto.html` (una sola plantilla) que muestra cada iglesia: portada, nombre, lugar, introducción, ficha, galería ampliable y navegación.
+- Dos proyectos: Iglesia Congregación San Pablo (Bogotá, 6 fotos) y Catedral de Chía (8 fotos), en `proyectos/`.
+- Corrección: el idioma elegido ahora se recuerda al recargar (antes se perdía).
+
+## Cómo añadir una iglesia nueva
+1. Crear una carpeta en `proyectos/` con sus fotos.
+2. Copiar un bloque dentro de `proyectos.js` y cambiar textos y fotos.
+No hay que tocar el diseño. Los datos desconocidos se dejan en `null` y la página muestra "Por confirmar".
 
 ## Estado
-Vista previa. El formulario aún no envía nada. El botón de WhatsApp ya apunta a +57 310 324 2302.
-Los textos "por confirmar" se completarán con datos verificados por el maestro.
-Los clips de la portada son de archivo; confirmar su licencia antes de publicar. No está lista para publicación definitiva.
+Maqueta conceptual para presentar al maestro. No está lista para publicación definitiva.
+Pendiente de confirmar con el maestro: autoría y participación en cada proyecto, año, técnica y medidas, licencia de los clips de portada, correo de contacto y envío real del formulario.

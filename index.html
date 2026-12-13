@@ -280,6 +280,26 @@ h1.hero-tag{line-height:1.3}
 .wa svg{width:22px;height:22px}
 @media (min-width:981px) and (max-width:1320px){.name{width:118px}nav ul{gap:.9rem}nav a{letter-spacing:.14em;white-space:nowrap}.top .wrap{gap:.8rem}}
 @media (max-width:360px){.name{width:96px}.top .tools{gap:.6rem}}
+
+/* ---------- proyectos en iglesias ---------- */
+.igl{padding-block:clamp(4.5rem,10vw,8rem)}
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,3.4vw,3.4rem);margin-top:3.2rem}
+.pc{display:block;text-decoration:none;color:inherit}
+.pc .ph{position:relative;overflow:hidden;aspect-ratio:4/5;background:#000;box-shadow:0 40px 90px -40px rgba(217,164,91,.22),0 0 0 1px rgba(248,242,225,.07)}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2s cubic-bezier(.2,.7,.2,1),filter 1.2s;filter:brightness(.9) saturate(1.04)}
+.pc:hover .ph img,.pc:focus-visible .ph img{transform:scale(1.045);filter:brightness(1.06) saturate(1.12)}
+.pc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,5,.7),transparent 46%)}
+.pc .pt{display:grid;gap:.35rem;padding-top:1.3rem}
+.pc .pk{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--sage)}
+.pc h3{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.08;margin:0}
+.pc .pl{font-size:.8rem;letter-spacing:.14em;color:var(--ivory-dim)}
+.pc .pgo{margin-top:.9rem;display:flex;align-items:center;gap:1rem;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory)}
+.pc .pgo::after{content:"";height:1px;width:34px;background:var(--ivory);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .pgo::after,.pc:focus-visible .pgo::after{width:90px}
+.pcs-next{grid-column:1/-1;border:1px dashed var(--sage-line);padding:1.6rem 1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.pcs-next b{font-family:var(--display);font-style:italic;font-weight:300;font-size:1.5rem;color:var(--ivory)}
+.pcs-next span{font-size:.8rem;letter-spacing:.1em;color:var(--ivory-dim)}
+@media (max-width:760px){.pcs{grid-template-columns:1fr;gap:3rem}.pc .ph{aspect-ratio:4/4.6}}
 </style>
 
 </head>
@@ -289,7 +309,7 @@ h1.hero-tag{line-height:1.3}
     <a href="#inicio" aria-label="Rubén López, inicio"><img class="mark" src="mark.svg" alt="Rubén López Vitralista"><img class="name" src="nombre.svg" alt=""></a>
     <nav aria-label="Principal"><ul>
       <li><a href="#presentacion" data-en="About">Presentación</a></li>
-      <li><a href="#editorial" data-en="The art">El vitral</a></li>
+      <li><a href="#editorial" data-en="The art">El vitral</a></li><li><a href="#iglesias" data-en="Churches">Iglesias</a></li>
       <li><a href="#proyectos" data-en="Works">Obras</a></li>
       <li><a href="#portafolio" data-en="Portfolio">Portafolio</a></li>
       <li><a href="#maestro" data-en="The master">El maestro</a></li>
@@ -308,7 +328,7 @@ h1.hero-tag{line-height:1.3}
 
 <div class="sheet" id="sheet"><ul>
   <li><a href="#presentacion" data-en="About">Presentación</a></li>
-  <li><a href="#editorial" data-en="The art">El vitral</a></li>
+  <li><a href="#editorial" data-en="The art">El vitral</a></li><li><a href="#iglesias" data-en="Churches">Iglesias</a></li>
       <li><a href="#proyectos" data-en="Works">Obras</a></li>
       <li><a href="#portafolio" data-en="Portfolio">Portafolio</a></li>
   <li><a href="#maestro" data-en="The master">El maestro</a></li>
@@ -357,6 +377,17 @@ h1.hero-tag{line-height:1.3}
       <li><span class="n">II</span><h3 data-en="Colour">Color</h3><p data-en="Glass does not paint the light. It lets it through, and the colour is born in the space.">El vidrio no pinta la luz: la deja pasar, y el color nace en el espacio.</p></li>
       <li><span class="n">III</span><h3 data-en="Symbol">Símbolo</h3><p data-en="Figures and geometry give each piece a meaning that invites stillness.">Figuras y geometría dan a cada obra un sentido que invita al recogimiento.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="igl" id="iglesias">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-en="Church projects">Proyectos en iglesias</p>
+      <h2 data-en="One church, <em>one exhibition</em>">Una iglesia, <em>una exposición</em></h2>
+      <p data-en="Each church has its own page. Step inside and walk through its windows, one by one.">Cada iglesia tiene su propia página. Entre y recorra sus vitrales, uno por uno.</p>
+    </div>
+    <div class="rv" id="iglCards"></div>
   </div>
 </section>
 
@@ -558,8 +589,8 @@ h1.hero-tag{line-height:1.3}
     try{localStorage.setItem('rl-lang',l)}catch(e){}
   }
   $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
-  setLang('es');
   var saved=null;try{saved=localStorage.getItem('rl-lang')}catch(e){}
+  setLang('es');
   if(saved==='en'||(!saved&&/^en/i.test(navigator.language||'')))setLang('en');
 
   // menú móvil
@@ -627,6 +658,26 @@ h1.hero-tag{line-height:1.3}
   var hv=$('#hv');
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();}
   else{var p=hv.play&&hv.play();if(p&&p.catch)p.catch(function(){})}
+})();
+</script>
+<script src="proyectos.js"></script>
+<script>
+(function(){
+  var P=window.PROYECTOS||[],box=document.getElementById('iglCards');
+  if(!box)return;
+  var T={es:{k:'Proyecto',go:'Ver proyecto',nx:'Próximamente',nxp:'Aquí se incorporarán nuevas iglesias, una a una, con fotografías y datos confirmados.',ph:'fotografías'},
+         en:{k:'Project',go:'View project',nx:'Coming next',nxp:'New churches will be added here, one by one, with photographs and confirmed information.',ph:'photographs'}};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function draw(){
+    var l=document.documentElement.lang==='en'?'en':'es',t=T[l];
+    box.innerHTML='<div class="pcs">'+P.map(function(p,i){
+      var cv=p.card||p.cover;
+      return '<a class="pc" href="proyecto.html?p='+p.slug+'"><div class="ph"><img src="'+p.folder+cv+'" alt="'+esc(p.photos[0].alt[l])+'" loading="lazy" style="object-position:'+(p.cardPos||'50% 40%')+'"></div>'
+        +'<div class="pt"><span class="pk">'+t.k+' '+('0'+(i+1)).slice(-2)+' · '+p.photos.length+' '+t.ph+'</span><h3>'+esc(p.name[l])+'</h3><span class="pl">'+esc(p.place[l])+'</span><span class="pgo">'+t.go+'</span></div></a>';
+    }).join('')+'<div class="pcs-next"><b>'+t.nx+'</b><span>'+t.nxp+'</span></div></div>';
+  }
+  draw();
+  Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',draw)});
 })();
 </script>
 </body>

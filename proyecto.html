@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=" js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proyecto · Rubén Darío López</title>
+<meta name="description" content="Proyecto de vitrales del maestro Rubén Darío López.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* ---------- página de proyecto ---------- */
+body{overflow-x:hidden}
+.pj{padding:0}
+.crumb{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory-dim);margin:0 0 2rem}
+.crumb a{text-decoration:none;color:var(--ivory-dim);transition:color .3s}
+.crumb a:hover{color:var(--ivory)}
+.crumb i{width:28px;height:1px;background:var(--sage-line)}
+.pname{font-family:var(--display);font-weight:300;font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.98;letter-spacing:-.015em;margin:0 0 1.2rem;text-wrap:balance}
+.pplace{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--sage);margin:0 0 2rem;display:flex;align-items:center;gap:1rem}
+.pplace::before{content:"";width:56px;height:1px;background:var(--sage-line)}
+.pintro{font-family:var(--display);font-weight:300;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.42;color:var(--ivory);max-width:34em;margin:0 0 2rem}
+.pmeta{display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center}
+.pmeta small{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory-dim)}
+
+/* portada ancha (imagen horizontal) */
+.ph-wide{padding:0;position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;background:#000}
+.ph-wide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:var(--pos,50% 50%);animation:kb 24s ease-out both}
+.ph-wide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(6,8,5,.62),transparent 22%,rgba(6,8,5,.32) 40%,rgba(6,8,5,.86) 68%,var(--night))}
+.ph-wide .crumb,.ph-wide .crumb a,.ph-wide .pplace,.ph-wide .pmeta small{color:rgba(248,242,225,.86);text-shadow:0 1px 16px rgba(0,0,0,.9)}
+.ph-wide .pname{text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.ph-wide .pplace::before,.ph-wide .crumb i{background:rgba(248,242,225,.5)}
+.ph-wide .wrap{width:100%;max-width:1400px;padding-bottom:clamp(3.5rem,9vh,6rem);padding-top:8rem}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+
+/* portada vertical (imagen alta): texto + vitral */
+.ph-tall{padding:0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);min-height:100svh;background:var(--night)}
+.ph-tall .tx{display:flex;flex-direction:column;justify-content:flex-end;padding:8rem clamp(1.5rem,5vw,5rem) clamp(3.5rem,9vh,6rem) max(16px,calc((100vw - 1400px)/2 + 16px))}
+.ph-tall .im{position:relative;overflow:hidden;background:#000;min-height:60svh}
+.ph-tall .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);animation:kb 24s ease-out both}
+.ph-tall .im::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to right,var(--night),transparent 26%);pointer-events:none}
+
+/* ficha */
+.pf{padding-block:clamp(4rem,8vw,7rem) 0}
+.pf .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.pf h2{font-size:clamp(2rem,4.4vw,3.4rem);margin:0}
+dl.fi{margin:0;display:grid;border-top:1px solid var(--sage-line)}
+dl.fi div{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--sage-line)}
+dl.fi dt{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sage);padding-top:.3rem}
+dl.fi dd{margin:0;color:var(--ivory)}
+dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display);font-size:1.15rem}
+
+/* galería editorial */
+.gs{padding-block:clamp(4rem,9vw,8rem)}
+.gs-h{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(3rem,7vw,6rem)}
+.gs-h h2{margin:0}
+.gs-h .cnt{font-family:var(--display);font-style:italic;color:var(--ivory-dim);font-size:1.2rem}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.4vw,2.4rem);row-gap:clamp(3.5rem,8vw,7rem);align-items:start}
+.gi{margin:0;cursor:zoom-in}
+.gi .fr{position:relative;overflow:hidden;background:#000;box-shadow:0 40px 90px -40px rgba(217,164,91,.22),0 0 0 1px rgba(248,242,225,.07)}
+.gi img{display:block;width:100%;height:auto;transition:transform 2s cubic-bezier(.2,.7,.2,1),filter 1.2s;filter:brightness(.9) saturate(1.02)}
+.gi:hover img,.gi:focus-visible img{transform:scale(1.035);filter:brightness(1.06) saturate(1.1)}
+.gi .see{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ivory);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;text-shadow:0 1px 14px #000}
+.gi:hover .see,.gi:focus-visible .see{opacity:1;transform:none}
+.gi:focus-visible{outline-offset:10px}
+.gi figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;row-gap:.3rem;padding-top:1.1rem}
+.gi .n{grid-row:1/3;font-family:var(--display);font-style:italic;color:var(--sage);padding-top:.3rem}
+.gi .t{font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.2;color:var(--ivory)}
+.gi .d{font-size:.84rem;line-height:1.55;color:var(--ivory-dim);max-width:44ch}
+
+/* siguiente proyecto y contacto */
+.pn{border-top:1px solid var(--sage-line);padding-block:clamp(3rem,7vw,5.5rem)}
+.pn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem)}
+.pn a.next{display:grid;gap:.4rem;text-decoration:none}
+.pn a.next b{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.1;transition:letter-spacing .5s}
+.pn a.next:hover b{letter-spacing:.01em}
+.pn .k{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
+.pn .ask{display:grid;gap:1.2rem;justify-items:start;align-content:start}
+.pn .ask p{margin:0}
+.lb-cap .tbc{max-width:62ch;line-height:1.5;letter-spacing:.04em;padding-inline:1rem}
+.nf{padding:10rem 0 6rem}
+
+@media (max-width:980px){
+  .ph-tall{grid-template-columns:1fr}
+  .ph-tall .im{order:-1;min-height:68svh}
+  .ph-tall .im::before{background:linear-gradient(to top,var(--night),transparent 30%)}
+  .ph-tall .tx{padding:2rem max(16px,env(safe-area-inset-left,0px)) 3.5rem}
+  .pf .wrap,.pn .wrap{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .gal{display:flex;flex-direction:column;gap:3.2rem}
+  .gi{width:100%!important;margin-top:0!important}
+  .gi.narrow{width:78%!important}
+  .gi.r{align-self:flex-end}
+  dl.fi div{grid-template-columns:1fr;gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){.ph-wide>img,.ph-tall .im img{animation:none}}
+</style>
+</head>
+<body>
+<header class="top solid" id="top">
+  <div class="wrap">
+    <a href="index.html#inicio" aria-label="Rubén López, inicio"><img class="mark" src="mark.svg" alt="Rubén López Vitralista"><img class="name" src="nombre.svg" alt=""></a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="index.html#presentacion" data-en="About">Presentación</a></li>
+      <li><a href="index.html#iglesias" data-en="Churches">Iglesias</a></li>
+      <li><a href="index.html#portafolio" data-en="Portfolio">Portafolio</a></li>
+      <li><a href="index.html#maestro" data-en="The master">El maestro</a></li>
+      <li><a href="index.html#contacto" data-en="Contact">Contacto</a></li>
+    </ul></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="burger" type="button" id="burger" data-en="Menu">Menú</button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet"><ul>
+  <li><a href="index.html#presentacion" data-en="About">Presentación</a></li>
+  <li><a href="index.html#iglesias" data-en="Churches">Iglesias</a></li>
+  <li><a href="index.html#portafolio" data-en="Portfolio">Portafolio</a></li>
+  <li><a href="index.html#maestro" data-en="The master">El maestro</a></li>
+  <li><a href="index.html#contacto" data-en="Contact">Contacto</a></li>
+</ul></div>
+
+<main class="pj" id="app"><noscript><div class="wrap nf"><p>Esta página necesita JavaScript para mostrar el proyecto. <a href="index.html#iglesias">Volver a las iglesias</a></p></div></noscript></main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.svg" alt="Rubén López, vitralista">
+    <small data-en="Conceptual mockup, not published. Content is provisional and will be completed with information verified by the master.">Maqueta conceptual, no publicada. El contenido es provisional y se completará con información verificada por el maestro.</small>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/573103242302" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+<div class="preview" data-en="Conceptual mockup · provisional content">Maqueta conceptual · contenido provisional</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obra ampliada">
+  <span class="lb-count" id="lbc" aria-live="polite"></span>
+  <button class="x" type="button" aria-label="Cerrar">×</button>
+  <button class="pv" type="button" aria-label="Anterior">‹</button>
+  <div class="lb-stage"><img alt=""></div>
+  <div class="lb-cap"><span class="no"></span><span class="ti"></span><span class="tbc" hidden></span></div>
+  <button class="nx" type="button" aria-label="Siguiente">›</button>
+</div>
+
+<script src="proyectos.js"></script>
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var P=window.PROYECTOS||[];
+  var slug=(new URLSearchParams(location.search)).get('p');
+  var idx=-1;P.forEach(function(p,i){if(p.slug===slug)idx=i});
+  var proj=idx>=0?P[idx]:null;
+  var cur='es';
+  var T={
+    es:{back:'Iglesias',home:'Inicio',proj:'Proyecto',photos:'fotografías',gal:'Galería',galh:'Recorrido <em>fotográfico</em>',view:'Contemplar',
+        ficha:'Ficha del proyecto',place:'Lugar',year:'Año',tech:'Técnica',size:'Medidas',auth:'Autoría y participación',tbc:'Por confirmar con el maestro',
+        next:'Siguiente proyecto',ask:'Consultar por este proyecto',askp:'¿Desea conocer más de este proyecto o encargar uno similar?',wa:'Hola, quisiera consultar sobre el proyecto «%s».',
+        nf:'No encontramos este proyecto.',nfp:'Vuelva a las iglesias para elegir uno.',close:'Cerrar',prev:'Anterior',nx:'Siguiente',dlg:'Obra ampliada',lead:'Proyecto en iglesia'},
+    en:{back:'Churches',home:'Home',proj:'Project',photos:'photographs',gal:'Gallery',galh:'A <em>photographic</em> walk',view:'Contemplate',
+        ficha:'Project details',place:'Place',year:'Year',tech:'Technique',size:'Dimensions',auth:'Authorship and participation',tbc:'To be confirmed with the master',
+        next:'Next project',ask:'Enquire about this project',askp:'Would you like to know more about this project, or commission a similar one?',wa:'Hello, I would like to ask about the project “%s”.',
+        nf:'We could not find this project.',nfp:'Go back to the churches to choose one.',close:'Close',prev:'Previous',nx:'Next',dlg:'Enlarged work',lead:'Church project'}
+  };
+  function g(o){return o?(o[cur]||o.es):''}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function span(ar){return 5}
+  function layout(ph){
+    var out=[],i=0,k=0;
+    while(i<ph.length){
+      var a=ph[i],ar=a.w/a.h,b=ph[i+1];
+      if(ar>1.15){out.push({p:a,i:i,st:'grid-column:1/-1',c:'wide'});i++;continue}
+      if(!b||b.w/b.h>1.15){var n=span(ar);out.push({p:a,i:i,st:'grid-column:'+(Math.floor((12-n)/2)+1)+'/span '+n,c:''});i++;continue}
+      var n1=span(ar),n2=span(b.w/b.h),alt=k%2,e2=alt?12:13;
+      var off='margin-top:clamp(2rem,8vw,7rem)';
+      out.push({p:a,i:i,st:'grid-column:1/span '+n1+(alt?';'+off:''),c:(a.w/a.h<.55?'narrow':'')});
+      out.push({p:b,i:i+1,st:'grid-column:'+(e2-n2)+'/span '+n2+(alt?'':';'+off),c:(b.w/b.h<.55?'narrow ':'')+'r'});
+      i+=2;k++;
+    }
+    return out;
+  }
+  function render(){
+    var app=$('#app'),t=T[cur];
+    document.documentElement.lang=cur;
+    if(!proj){
+      document.title=t.nf+' · Rubén Darío López';
+      app.innerHTML='<div class="wrap nf"><h1 class="pname">'+t.nf+'</h1><p>'+t.nfp+'</p><a class="btn" href="index.html#iglesias">'+t.back+'</a></div>';
+      return;
+    }
+    var name=g(proj.name),place=g(proj.place),intro=g(proj.intro),F=proj.folder;
+    document.title=name+' · '+place+' · Rubén Darío López';
+    var md=$('meta[name=description]');if(md)md.setAttribute('content',name+', '+place+'. '+intro);
+    var cover=F+proj.cover;
+    var head='<p class="crumb"><a href="index.html">'+t.home+'</a><i></i><a href="index.html#iglesias">'+t.back+'</a><i></i><span>'+esc(name)+'</span></p>'
+      +'<h1 class="pname">'+esc(name)+'</h1><p class="pplace">'+esc(place)+'</p><p class="pintro">'+esc(intro)+'</p>'
+      +'<div class="pmeta"><a class="btn ghost" href="#galeria">'+t.view+'</a><small>'+proj.photos.length+' '+t.photos+'</small></div>';
+    var hero=proj.coverLayout==='wide'
+      ?'<section class="ph-wide" style="--pos:'+proj.coverPos+'"><img src="'+cover+'" alt="'+esc(g(proj.photos[0].alt))+'"><div class="wrap">'+head+'</div></section>'
+      :'<section class="ph-tall" style="--pos:'+proj.coverPos+'"><div class="tx">'+head+'</div><div class="im"><img src="'+cover+'" alt="'+esc(g(proj.photos[0].alt))+'"></div></section>';
+    var fi=proj.ficha||{};
+    function row(l,v){return '<div><dt>'+l+'</dt><dd'+(v?'':' class="tbc2"')+'>'+(v?esc(v):t.tbc)+'</dd></div>'}
+    var ficha='<section class="pf"><div class="wrap rv"><h2>'+t.ficha+'</h2><dl class="fi">'
+      +'<div><dt>'+t.place+'</dt><dd>'+esc(place)+'</dd></div>'+row(t.year,fi.year)+row(t.tech,fi.technique)+row(t.size,fi.size)+row(t.auth,fi.authorship)+'</dl></div></section>';
+    var items=layout(proj.photos).map(function(o){
+      var p=o.p,no=('0'+(o.i+1)).slice(-2);
+      return '<figure class="gi rv '+o.c+'" style="'+o.st+'" tabindex="0" role="button" data-full="'+F+p.f+'" data-pn="'+no+'">'
+        +'<div class="fr"><img src="'+F+p.f+'" alt="'+esc(g(p.alt))+'" width="'+p.w+'" height="'+p.h+'" loading="lazy"><span class="see">'+t.view+'</span></div>'
+        +'<figcaption><span class="n">'+no+'</span><span class="t ti">'+esc(g(p.t))+'</span><span class="d tbc">'+esc(g(p.d))+'</span></figcaption></figure>';
+    }).join('');
+    var gal='<section class="gs" id="galeria"><div class="wrap"><div class="gs-h rv"><div><p class="eyebrow">'+t.gal+'</p><h2>'+t.galh+'</h2></div><span class="cnt">'+proj.photos.length+' '+t.photos+'</span></div><div class="gal">'+items+'</div></div></section>';
+    var nx=P[(idx+1)%P.length];
+    var waMsg=t.wa.replace('%s',name);
+    var nextHtml=(P.length>1?'<a class="next" href="proyecto.html?p='+nx.slug+'"><span class="k">'+t.next+'</span><b>'+esc(g(nx.name))+'</b><span class="k">'+esc(g(nx.place))+'</span></a>':'<a class="next" href="index.html#iglesias"><span class="k">'+t.back+'</span><b>'+t.back+'</b></a>');
+    var foot='<section class="pn"><div class="wrap rv">'+nextHtml+'<div class="ask"><p>'+t.askp+'</p><a class="btn" id="askwa" target="_blank" rel="noopener" href="https://wa.me/573103242302?text='+encodeURIComponent(waMsg)+'">'+t.ask+'</a></div></div></section>';
+    app.innerHTML=hero+ficha+gal+foot;
+    observe();
+    figs=$$('figure[data-full]',app);
+  }
+
+  // textos fijos de la interfaz (data-en)
+  var nodes=$$('[data-en]');
+  nodes.forEach(function(n){n.setAttribute('data-es',n.innerHTML)});
+  function setLang(l){
+    cur=l;
+    nodes.forEach(function(n){n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-es')});
+    $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+    $$('.wa').forEach(function(a){a.href='https://wa.me/573103242302?text='+encodeURIComponent(proj?T[l].wa.replace('%s',g(proj.name)):(l==='en'?'Hello, I would like to ask about a stained-glass project.':'Hola, quisiera consultar sobre un proyecto de vitral.'))});
+    $('.x',lb).setAttribute('aria-label',T[l].close);$('.pv',lb).setAttribute('aria-label',T[l].prev);$('.nx',lb).setAttribute('aria-label',T[l].nx);lb.setAttribute('aria-label',T[l].dlg);
+    render();
+    if(lb.classList.contains('on'))show(ci);
+    try{localStorage.setItem('rl-lang',l)}catch(e){}
+  }
+
+  // aparición suave
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=null;
+  if('IntersectionObserver' in window&&!still){io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.06,rootMargin:'0px 0px -6% 0px'})}
+  function observe(){$$('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')})}
+
+  // visor
+  var lb=$('#lb'),lbi=$('.lb-stage img',lb),lbn=$('.no',lb),lbt=$('.ti',lb),lbb=$('.tbc',lb),lbc=$('#lbc'),figs=[],ci=0,opener=null,root=document.documentElement;
+  function pre(i){if(!figs.length)return;var im=new Image();im.src=figs[(i+figs.length)%figs.length].dataset.full}
+  function show(i){
+    ci=(i+figs.length)%figs.length;var f=figs[ci];
+    lbi.classList.remove('ready');
+    var im=new Image();im.onload=function(){if(figs[ci]!==f)return;lbi.src=im.src;lbi.alt=$('img',f).alt;requestAnimationFrame(function(){lbi.classList.add('ready')})};
+    im.src=f.dataset.full;
+    lbn.textContent=f.dataset.pn;lbt.textContent=$('.ti',f).textContent;lbb.textContent=$('.tbc',f).textContent;lbb.hidden=false;
+    lbc.textContent=(ci+1)+' / '+figs.length;
+    pre(ci+1);pre(ci-1);
+  }
+  function open(i,f){opener=f;root.style.overflow='hidden';lb.classList.add('on');show(i);$('.x',lb).focus()}
+  function hide(){lb.classList.remove('on');lbi.classList.remove('ready');root.style.overflow='';if(opener&&document.contains(opener))opener.focus()}
+  $('#app').addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('figure[data-full]');if(f)open(figs.indexOf(f),f)});
+  $('#app').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var f=e.target.closest&&e.target.closest('figure[data-full]');if(f){e.preventDefault();open(figs.indexOf(f),f)}});
+  $('.x',lb).addEventListener('click',hide);$('.pv',lb).addEventListener('click',function(){show(ci-1)});$('.nx',lb).addEventListener('click',function(){show(ci+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))hide()});
+  var tx0=null;
+  lb.addEventListener('touchstart',function(e){tx0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx0===null)return;var dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>60)show(ci+(dx<0?1:-1))},{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1);
+    if(e.key==='Tab'){var b=$$('button',lb),k=b.indexOf(document.activeElement);e.preventDefault();b[(k+(e.shiftKey?-1:1)+b.length)%b.length].focus()}
+  });
+
+  // menú móvil
+  var sheet=$('#sheet'),burger=$('#burger');
+  burger.addEventListener('click',function(){sheet.classList.toggle('on')});
+  $$('#sheet a').forEach(function(a){a.addEventListener('click',function(){sheet.classList.remove('on')})});
+  $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+
+  var saved=null;try{saved=localStorage.getItem('rl-lang')}catch(e){}
+  setLang(saved==='en'||(!saved&&/^en/i.test(navigator.language||''))?'en':'es');
+})();
+</script>
+</body>
+</html>
