@@ -302,12 +302,10 @@ h1.hero-tag{line-height:1.3}
 @media (max-width:760px){.pcs{grid-template-columns:1fr;gap:3rem}.pc .ph{aspect-ratio:4/4.6}}
 
 /* ---------- v7: luz y composición ---------- */
-.light{--ivory:#1c2119;--ivory-dim:rgba(28,33,25,.76);--sage:#545c4a;--sage-line:rgba(84,92,74,.32);--glow:#8a5a1c;--night:#F5F0E1;color:var(--ivory);
-  background:radial-gradient(ellipse 55% 45% at 92% 0,rgba(217,164,91,.2),transparent),radial-gradient(ellipse 45% 40% at 0 100%,rgba(70,104,170,.1),transparent),#F5F0E1}
 .wide,.final,.duo figure,.step figure,.cfig{margin:0}
 .wide{max-width:1400px;margin:clamp(3rem,7vw,6rem) auto 0;padding:0 16px}
 .wide div{aspect-ratio:20/9;overflow:hidden}
-.wide img{width:100%;height:100%;object-fit:cover;object-position:75% 50%;display:block}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:75% 50%;display:block;filter:brightness(.86) saturate(1.05)}
 .wide figcaption,.duo .d1f figcaption{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);padding-top:.9rem}
 .duo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:end;margin-top:clamp(4rem,8vw,7rem)}
 .duo div{overflow:hidden;background:#141812;box-shadow:0 36px 60px -34px #000}
@@ -315,19 +313,19 @@ h1.hero-tag{line-height:1.3}
 .d1f div{aspect-ratio:3/4}.d2f div{aspect-ratio:4/3}
 .cred{font-size:.68rem;letter-spacing:.03em;line-height:1.5;color:var(--ivory-dim);padding-top:.7rem}
 .cred b{display:block;font-weight:500;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
-.falta{min-height:220px;background:linear-gradient(150deg,rgba(70,104,170,.45),rgba(217,164,91,.45),rgba(150,50,40,.35))!important}
+.falta{min-height:220px;background:linear-gradient(150deg,rgba(70,104,170,.22),rgba(217,164,91,.2),rgba(150,50,40,.18))!important}
 .falta img{visibility:hidden}
 .steps{margin-top:clamp(3.5rem,7vw,6rem);display:grid;gap:clamp(4rem,9vw,8rem)}
 .step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,6vw,6rem);align-items:center}
 .step:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
 .step:nth-child(even) figure{order:2}
-.step figure div{aspect-ratio:4/3;overflow:hidden;background:#d9d2bf;box-shadow:0 40px 70px -45px rgba(40,30,10,.7)}
+.step figure div{aspect-ratio:4/3;overflow:hidden;background:#141812;box-shadow:0 0 90px -34px rgba(217,164,91,.42),0 0 0 1px rgba(248,242,225,.07)}
 .step figure img{width:100%;height:100%;object-fit:cover;display:block}
 .num{display:block;font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--glow)}
 .step h3,.final h3{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4vw,3.3rem);line-height:1.05;margin:.3rem 0 .9rem}
 .st .who{display:block;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--sage-line);color:var(--sage)}
 .final{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,6vw,6rem);align-items:center;margin-top:clamp(4rem,9vw,8rem)}
-.final img{width:100%;display:block;box-shadow:0 40px 70px -40px rgba(40,30,10,.75)}
+.final img{width:100%;display:block;box-shadow:0 40px 70px -40px rgba(217,164,91,.3)}
 .final small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
 .cfig{margin-top:2rem;max-width:320px}.cfig img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
 @media (max-width:760px){
@@ -336,6 +334,69 @@ h1.hero-tag{line-height:1.3}
   .wide div{aspect-ratio:4/3}
   .duo{gap:2.4rem}.d1f{max-width:80%}
   .cfig{margin-inline:auto;max-width:260px}
+}
+
+/* ---------- v8: de la oscuridad hacia la luz ----------
+   Fondos: #0d100c verde noche · #11100c negro cálido · #0f1612 verde profundo · #131311 carbón.
+   Fotografías de fondo: fondo-*.jpg · Haces y reflejos: solo CSS.           */
+.lux,#proyectos,#portafolio,#maestro{position:relative;isolation:isolate;overflow:hidden}
+.lux::before,.lux::after,#proyectos::after,#portafolio::after,#maestro::after,#contacto::before,#contacto::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.lux::after,#proyectos::after,#portafolio::after,#maestro::after,#contacto::after{inset:0}
+/* cada sección empieza y termina en verde noche: no hay cortes */
+#presentacion{background:linear-gradient(#0d100c,#11100c 30%,#11100c 70%,#0d100c)}
+#iglesias{background:linear-gradient(#0d100c,#0f1612 25%,#0f1612 75%,#0d100c)}
+#proyectos{background:linear-gradient(#0d100c,#131311 12%,#131311 88%,#0d100c)}
+#portafolio{background:#0d100c}
+#maestro{background:linear-gradient(#0d100c,#0f1612 35%,#0d100c)}
+#proceso{background:linear-gradient(#0d100c,#11100c 12%,#11100c 88%,#0d100c)}
+#contacto{position:relative;isolation:isolate;overflow:hidden;background:#0d100c}
+
+/* 1. presentación: vitral difuso a la derecha y luz lateral */
+#presentacion::before{top:0;right:0;width:min(62vw,820px);height:100%;background:url(fondo-presentacion.jpg) 50% 25%/cover;opacity:.2;
+  -webkit-mask-image:radial-gradient(ellipse 75% 62% at 80% 38%,#000,transparent 100%);mask-image:radial-gradient(ellipse 75% 62% at 80% 38%,#000,transparent 100%)}
+#presentacion::after{mix-blend-mode:screen;background:
+  linear-gradient(246deg,transparent 12%,rgba(236,190,116,.13) 19%,transparent 27%,rgba(120,150,210,.07) 35%,transparent 43%,rgba(236,190,116,.07) 49%,transparent 58%),
+  radial-gradient(ellipse 34% 20% at 10% 88%,rgba(56,92,170,.2),transparent),
+  radial-gradient(ellipse 26% 16% at 34% 97%,rgba(168,52,40,.17),transparent),
+  radial-gradient(ellipse 30% 30% at 100% 8%,rgba(217,164,91,.2),transparent);
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.wide div{box-shadow:0 0 130px -36px rgba(217,164,91,.45)}
+
+/* 2. iglesias: la luz baja desde lo alto */
+#iglesias::before{inset:0 0 auto 0;height:720px;background:url(fondo-iglesias.jpg) 50% 45%/cover;opacity:.13;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 25%,#000,transparent);mask-image:radial-gradient(ellipse 60% 70% at 50% 25%,#000,transparent)}
+#iglesias::after{background:radial-gradient(ellipse 34% 30% at 26% 58%,rgba(217,164,91,.14),transparent),radial-gradient(ellipse 34% 30% at 76% 62%,rgba(66,104,184,.17),transparent)}
+#iglesias .pc .ph{box-shadow:0 0 110px -34px rgba(217,164,91,.45),0 0 0 1px rgba(248,242,225,.09)}
+#iglesias .pc .ph img{filter:brightness(1) saturate(1.08)}
+
+/* 3. obras: un color de vitral detrás de cada pieza */
+#proyectos::after{background:
+  radial-gradient(ellipse 45% 14% at 22% 22%,rgba(217,164,91,.16),transparent),
+  radial-gradient(ellipse 45% 14% at 78% 52%,rgba(62,98,184,.2),transparent),
+  radial-gradient(ellipse 45% 14% at 24% 83%,rgba(56,130,96,.17),transparent)}
+#proyectos .frame img{filter:brightness(.98) saturate(1.08)}
+
+/* 4. portafolio: sala en penumbra, la luz la ponen las obras */
+#portafolio::after{background:radial-gradient(ellipse 60% 22% at 50% 38%,rgba(62,98,184,.1),transparent),radial-gradient(ellipse 60% 22% at 50% 78%,rgba(168,52,40,.09),transparent)}
+
+/* 5. maestro: resplandor detrás del arco */
+#maestro::after{background:radial-gradient(ellipse 36% 52% at 26% 48%,rgba(66,104,184,.2),transparent),linear-gradient(68deg,transparent 18%,rgba(236,190,116,.08) 28%,transparent 40%)}
+
+/* 6. proceso: fotos iluminadas sobre fondo cálido */
+#proceso::after{background:
+  radial-gradient(ellipse 48% 11% at 20% 24%,rgba(217,164,91,.14),transparent),
+  radial-gradient(ellipse 48% 11% at 82% 42%,rgba(62,98,184,.14),transparent),
+  radial-gradient(ellipse 48% 11% at 18% 61%,rgba(168,52,40,.13),transparent),
+  radial-gradient(ellipse 48% 11% at 80% 79%,rgba(56,130,96,.14),transparent)}
+
+/* 7. contacto: cierre con un último vitral */
+#contacto::before{top:0;bottom:0;left:0;width:min(55vw,700px);background:url(fondo-contacto.jpg) 50% 40%/cover;opacity:.16;
+  -webkit-mask-image:radial-gradient(ellipse 80% 65% at 10% 45%,#000,transparent);mask-image:radial-gradient(ellipse 80% 65% at 10% 45%,#000,transparent)}
+#contacto::after{background:linear-gradient(112deg,transparent 14%,rgba(236,190,116,.09) 24%,transparent 36%),radial-gradient(ellipse 40% 40% at 100% 100%,rgba(62,98,184,.12),transparent)}
+
+@media (max-width:760px){
+  #presentacion::before{width:100%;opacity:.17}
+  #contacto::before{width:100%}
 }
 </style>
 
@@ -385,7 +446,7 @@ h1.hero-tag{line-height:1.3}
   <a class="cue" href="#presentacion"><span data-en="Discover">Descubrir</span><i></i></a>
 </section>
 
-<section class="intro light" id="presentacion">
+<section class="intro lux" id="presentacion">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Introduction">Presentación</p>
@@ -421,7 +482,7 @@ h1.hero-tag{line-height:1.3}
   </div>
 </section>
 
-<section class="igl light" id="iglesias">
+<section class="igl lux" id="iglesias">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Church projects">Proyectos en iglesias</p>
@@ -523,7 +584,7 @@ h1.hero-tag{line-height:1.3}
   </div>
 </section>
 
-<section id="proceso" class="light">
+<section id="proceso" class="lux">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Creative process">Proceso creativo</p>
