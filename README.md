@@ -1,4 +1,4 @@
-# Rubén Darío López · Vitralista — MAQUETA v6 (no publicada)
+# Rubén Darío López · Vitralista — MAQUETA v7 (no publicada)
 
 Sitio estático (HTML, CSS y JavaScript, sin instalación). Español e inglés.
 
@@ -7,6 +7,10 @@ Sitio estático (HTML, CSS y JavaScript, sin instalación). Español e inglés.
 - Nueva página `proyecto.html` (una sola plantilla) que muestra cada iglesia: portada, nombre, lugar, introducción, ficha, galería ampliable y navegación.
 - Dos proyectos: Iglesia Congregación San Pablo (Bogotá, 6 fotos) y Catedral de Chía (8 fotos), en `proyectos/`.
 - Corrección: el idioma elegido ahora se recuerda al recargar (antes se perdía).
+
+## Cambios de la v7
+- Secciones claras y fotografías en presentación, arte, proceso y contacto.
+- Imágenes provisionales registradas en `IMAGENES.md`.
 
 ## Cómo añadir una iglesia nueva
 1. Crear una carpeta en `proyectos/` con sus fotos.

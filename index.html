@@ -300,6 +300,43 @@ h1.hero-tag{line-height:1.3}
 .pcs-next b{font-family:var(--display);font-style:italic;font-weight:300;font-size:1.5rem;color:var(--ivory)}
 .pcs-next span{font-size:.8rem;letter-spacing:.1em;color:var(--ivory-dim)}
 @media (max-width:760px){.pcs{grid-template-columns:1fr;gap:3rem}.pc .ph{aspect-ratio:4/4.6}}
+
+/* ---------- v7: luz y composición ---------- */
+.light{--ivory:#1c2119;--ivory-dim:rgba(28,33,25,.76);--sage:#545c4a;--sage-line:rgba(84,92,74,.32);--glow:#8a5a1c;--night:#F5F0E1;color:var(--ivory);
+  background:radial-gradient(ellipse 55% 45% at 92% 0,rgba(217,164,91,.2),transparent),radial-gradient(ellipse 45% 40% at 0 100%,rgba(70,104,170,.1),transparent),#F5F0E1}
+.wide,.final,.duo figure,.step figure,.cfig{margin:0}
+.wide{max-width:1400px;margin:clamp(3rem,7vw,6rem) auto 0;padding:0 16px}
+.wide div{aspect-ratio:20/9;overflow:hidden}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:75% 50%;display:block}
+.wide figcaption,.duo .d1f figcaption{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);padding-top:.9rem}
+.duo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:end;margin-top:clamp(4rem,8vw,7rem)}
+.duo div{overflow:hidden;background:#141812;box-shadow:0 36px 60px -34px #000}
+.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.d1f div{aspect-ratio:3/4}.d2f div{aspect-ratio:4/3}
+.cred{font-size:.68rem;letter-spacing:.03em;line-height:1.5;color:var(--ivory-dim);padding-top:.7rem}
+.cred b{display:block;font-weight:500;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+.falta{min-height:220px;background:linear-gradient(150deg,rgba(70,104,170,.45),rgba(217,164,91,.45),rgba(150,50,40,.35))!important}
+.falta img{visibility:hidden}
+.steps{margin-top:clamp(3.5rem,7vw,6rem);display:grid;gap:clamp(4rem,9vw,8rem)}
+.step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,6vw,6rem);align-items:center}
+.step:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.step:nth-child(even) figure{order:2}
+.step figure div{aspect-ratio:4/3;overflow:hidden;background:#d9d2bf;box-shadow:0 40px 70px -45px rgba(40,30,10,.7)}
+.step figure img{width:100%;height:100%;object-fit:cover;display:block}
+.num{display:block;font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--glow)}
+.step h3,.final h3{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4vw,3.3rem);line-height:1.05;margin:.3rem 0 .9rem}
+.st .who{display:block;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--sage-line);color:var(--sage)}
+.final{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,6vw,6rem);align-items:center;margin-top:clamp(4rem,9vw,8rem)}
+.final img{width:100%;display:block;box-shadow:0 40px 70px -40px rgba(40,30,10,.75)}
+.final small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+.cfig{margin-top:2rem;max-width:320px}.cfig img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
+@media (max-width:760px){
+  .step,.step:nth-child(even),.final,.duo{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  .step:nth-child(even) figure{order:0}
+  .wide div{aspect-ratio:4/3}
+  .duo{gap:2.4rem}.d1f{max-width:80%}
+  .cfig{margin-inline:auto;max-width:260px}
+}
 </style>
 
 </head>
@@ -348,7 +385,7 @@ h1.hero-tag{line-height:1.3}
   <a class="cue" href="#presentacion"><span data-en="Discover">Descubrir</span><i></i></a>
 </section>
 
-<section class="intro" id="presentacion">
+<section class="intro light" id="presentacion">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Introduction">Presentación</p>
@@ -359,6 +396,7 @@ h1.hero-tag{line-height:1.3}
       <a class="btn ghost" href="#portafolio" data-en="View portfolio">Ver portafolio</a>
     </div>
   </div>
+  <figure class="wide rv"><div><img src="proyectos/catedral-chia/01-interior-nave.jpg" alt="Interior de la Catedral de Chía con vitrales iluminados" loading="lazy"></div><figcaption data-en="Chía Cathedral · interior with its stained-glass windows">Catedral de Chía · interior con sus vitrales</figcaption></figure>
 </section>
 
 <section class="edit" id="editorial">
@@ -376,10 +414,14 @@ h1.hero-tag{line-height:1.3}
       <li><span class="n">II</span><h3 data-en="Colour">Color</h3><p data-en="Glass does not paint the light. It lets it through, and the colour is born in the space.">El vidrio no pinta la luz: la deja pasar, y el color nace en el espacio.</p></li>
       <li><span class="n">III</span><h3 data-en="Symbol">Símbolo</h3><p data-en="Figures and geometry give each piece a meaning that invites stillness.">Figuras y geometría dan a cada obra un sentido que invita al recogimiento.</p></li>
     </ol>
+    <div class="duo rv">
+      <figure class="d1f"><div><img src="proyectos/catedral-chia/03-san-juan-detalle.jpg" alt="Detalle pintado de San Juan Evangelista" loading="lazy"></div><figcaption data-en="Saint John the Evangelist, detail · Chía Cathedral">San Juan Evangelista, detalle · Catedral de Chía</figcaption></figure>
+      <figure class="d2f"><div><img data-prov="reflejos" src="https://images.pexels.com/photos/30363709/pexels-photo-30363709.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Luz de colores de vitrales sobre columnas de piedra" loading="lazy" onerror="this.parentNode.classList.add('falta')"></div><figcaption class="cred"><b data-en="Reference image · not the master’s work or workshop">Imagen de referencia · no es obra ni taller del maestro</b> <a href="https://www.pexels.com/photo/colorful-stained-glass-reflection-in-cathedral-30363709/" target="_blank" rel="noopener">Autor indicado en la página de Pexels</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a></figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section class="igl" id="iglesias">
+<section class="igl light" id="iglesias">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Church projects">Proyectos en iglesias</p>
@@ -481,37 +523,37 @@ h1.hero-tag{line-height:1.3}
   </div>
 </section>
 
-<section id="proceso">
+<section id="proceso" class="light">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Creative process">Proceso creativo</p>
       <h2 data-en="From sketch to <em>light</em>">Del boceto a la <em>luz</em></h2>
       <p class="lede2" data-en="A close-knit team, one work: Rubén focuses mainly on the design and the painting, and also cuts and solders alongside his team.">Un equipo cercano, una sola obra: Rubén se dedica sobre todo al diseño y la pintura, y también corta y suelda junto a su equipo.</p>
     </div>
-    <div class="hands">
-      <div class="hand r rv">
-        <span class="who" data-en="Rubén Darío López">Rubén Darío López</span>
-        <h3 data-en="Design and painting">Diseño y pintura</h3>
-        <ol>
-          <li><div><b data-en="Design">Diseño</b><span data-en="Study of the space, its light and its theme.">Estudio del espacio, de su luz y de su tema.</span></div></li>
-          <li><div><b data-en="Painting">Pintura</b><span data-en="The image takes colour and character under his hand.">La imagen cobra color y carácter bajo su mano.</span></div></li>
-        </ol>
-      </div>
-      <div class="join" aria-hidden="true"></div>
-      <div class="hand c rv d1">
-        <span class="who" data-en="His work team">Su equipo de trabajo</span>
-        <h3 data-en="Cutting and soldering">Corte y soldadura</h3>
-        <ol>
-          <li><div><b data-en="Cutting">Corte</b><span data-en="Each piece shaped by hand.">Cada pieza trabajada a mano.</span></div></li>
-          <li><div><b data-en="Soldering">Soldadura</b><span data-en="The pieces joined into a single structure.">Las piezas unidas en una sola estructura.</span></div></li>
-          <li><div><b data-en="Together">En conjunto</b><span data-en="Rubén also cuts and solders alongside them.">Rubén también corta y suelda junto a ellos.</span></div></li>
-        </ol>
-      </div>
+    <div class="steps">
+    <article class="step rv">
+      <figure><div><img data-prov="diseno" src="https://images.pexels.com/photos/6768429/pexels-photo-6768429.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Manos trabajando sobre vidrio en una mesa de taller" loading="lazy" onerror="this.parentNode.classList.add('falta')"></div><figcaption class="cred"><b data-en="Reference image · not the master’s work or workshop">Imagen de referencia · no es obra ni taller del maestro</b> <a href="https://www.pexels.com/photo/woman-drawing-craft-design-on-a-workshop-table-6768429/" target="_blank" rel="noopener">Antoni Shkraba</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a></figcaption></figure>
+      <div class="st"><span class="num">I</span><h3 data-en="Design">Diseño</h3><p data-en="Study of the space, its light and its theme.">Estudio del espacio, de su luz y de su tema.</p><span class="who" data-en="Rubén Darío López">Rubén Darío López</span></div>
+    </article>
+    <article class="step rv">
+      <figure><div><img data-prov="vidrio" src="https://images.pexels.com/photos/6768426/pexels-photo-6768426.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Manos sosteniendo piezas de vidrio de color" loading="lazy" onerror="this.parentNode.classList.add('falta')"></div><figcaption class="cred"><b data-en="Reference image · not the master’s work or workshop">Imagen de referencia · no es obra ni taller del maestro</b> <a href="https://www.pexels.com/photo/hands-holding-pieces-of-stained-glass-6768426/" target="_blank" rel="noopener">Antoni Shkraba</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a></figcaption></figure>
+      <div class="st"><span class="num">II</span><h3 data-en="Glass">Vidrio</h3><p data-en="Choice of colours and textures for the place.">Elección de colores y texturas para el lugar.</p></div>
+    </article>
+    <article class="step rv">
+      <figure><div><img data-prov="corte" src="https://images.pexels.com/photos/6768443/pexels-photo-6768443.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Corte artesanal de vidrio en una mesa" loading="lazy" onerror="this.parentNode.classList.add('falta')"></div><figcaption class="cred"><b data-en="Reference image · not the master’s work or workshop">Imagen de referencia · no es obra ni taller del maestro</b> <a href="https://www.pexels.com/photo/close-up-of-a-woman-working-with-wood-6768443/" target="_blank" rel="noopener">Antoni Shkraba</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a></figcaption></figure>
+      <div class="st"><span class="num">III</span><h3 data-en="Cutting">Corte</h3><p data-en="Each piece shaped by hand.">Cada pieza trabajada a mano.</p><span class="who" data-en="Work team · Rubén also takes part">Equipo de trabajo · Rubén también participa</span></div>
+    </article>
+    <article class="step rv">
+      <figure><div><img data-prov="pintura" src="https://commons.wikimedia.org/wiki/Special:FilePath/Stained_glass_colours.jpg?width=1280" alt="Pigmentos para pintar sobre vidrio" loading="lazy" onerror="this.parentNode.classList.add('falta')"></div><figcaption class="cred"><b data-en="Reference image · not the master’s work or workshop">Imagen de referencia · no es obra ni taller del maestro</b> <a href="https://commons.wikimedia.org/wiki/File:Stained_glass_colours.jpg" target="_blank" rel="noopener">Hans Bernhard (Schnobby)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
+      <div class="st"><span class="num">IV</span><h3 data-en="Painting">Pintura</h3><p data-en="The image takes colour and character under his hand.">La imagen cobra color y carácter bajo su mano.</p><span class="who" data-en="Rubén Darío López">Rubén Darío López</span></div>
+    </article>
+    <article class="step rv">
+      <figure><div><img data-prov="soldadura" src="https://commons.wikimedia.org/wiki/Special:FilePath/Soldering.JPG?width=1280" alt="Soldadura de un panel de vitral" loading="lazy" onerror="this.parentNode.classList.add('falta')"></div><figcaption class="cred"><b data-en="Reference image · not the master’s work or workshop">Imagen de referencia · no es obra ni taller del maestro</b> <a href="https://commons.wikimedia.org/wiki/File:Soldering.JPG" target="_blank" rel="noopener">Hans Bernhard (Schnobby)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
+      <div class="st"><span class="num">V</span><h3 data-en="Assembly and soldering">Ensamblaje y soldadura</h3><p data-en="The pieces joined into a single structure.">Las piezas unidas en una sola estructura.</p><span class="who" data-en="Work team · Rubén also takes part">Equipo de trabajo · Rubén también participa</span></div>
+    </article>
     </div>
-    <div class="pend rv">
-      <div><b data-en="Glass">Vidrio</b><span data-en="Choice of colours and textures for the place.">Elección de colores y texturas para el lugar.</span></div>
-      <div><b data-en="Installation">Instalación</b><span data-en="Placement in the space and final adjustment.">Montaje en el espacio y ajuste final.</span></div>
-    </div>
+    <figure class="final rv"><div><img src="proyectos/san-pablo/03-escena-pablo-caido.jpg" alt="Medallón de vitral instalado, Iglesia Congregación San Pablo" loading="lazy"></div>
+      <figcaption><span class="num">VI</span><h3 data-en="Installation">Instalación</h3><p data-en="Placement in the space and final adjustment.">Montaje en el espacio y ajuste final.</p><small data-en="Window at San Pablo Congregation Church, Bogotá">Vitral de la Iglesia Congregación San Pablo, Bogotá</small></figcaption></figure>
   </div>
 </section>
 
@@ -521,6 +563,7 @@ h1.hero-tag{line-height:1.3}
       <p class="eyebrow" data-en="Contact">Contacto</p>
       <h2 data-en="Tell us about <em>your project</em>">Cuéntenos su <em>proyecto</em></h2>
       <p data-en="Churches, architects, designers and collectors from anywhere in the world are welcome. Share the space, the dimensions and what you imagine.">Iglesias, arquitectos, diseñadores y coleccionistas de cualquier país son bienvenidos. Cuéntenos el espacio, las medidas y lo que imagina.</p>
+      <figure class="cfig"><img src="proyectos/san-pablo/04-escena-pablo-oyentes.jpg" alt="Medallón de vitral con una escena de la vida de San Pablo" loading="lazy"></figure>
       <div class="dir">
         <span>WhatsApp: <a href="https://wa.me/573103242302" target="_blank" rel="noopener" class="wl">+57 310 324 2302</a></span>
       </div>
