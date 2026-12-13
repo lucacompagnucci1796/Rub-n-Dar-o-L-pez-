@@ -398,6 +398,21 @@ h1.hero-tag{line-height:1.3}
   #presentacion::before{width:100%;opacity:.17}
   #contacto::before{width:100%}
 }
+
+/* ---------- v9: presentación como en la v6 y fotos fundidas con el fondo ---------- */
+#presentacion{background:var(--night)}
+#presentacion::before,#presentacion::after{content:none}
+.wide div,.duo div{box-shadow:none;background:transparent}
+.wide div,.duo div:not(.falta){
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fx),#000 calc(100% - var(--fx)),transparent),linear-gradient(to bottom,transparent,#000 var(--fy),#000 calc(100% - var(--fy)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 var(--fx),#000 calc(100% - var(--fx)),transparent),linear-gradient(to bottom,transparent,#000 var(--fy),#000 calc(100% - var(--fy)),transparent);
+  mask-composite:intersect}
+.wide div{--fx:22%;--fy:28%}
+.duo div{--fx:13%;--fy:13%}
+.wide img{filter:brightness(.72) saturate(1.05)}
+.wide figcaption{text-align:center;padding-top:0}
+@media (max-width:760px){.wide{padding:0}.wide div{--fx:14%;--fy:18%}.duo div{--fx:10%;--fy:10%}}
 </style>
 
 </head>
