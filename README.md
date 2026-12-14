@@ -42,3 +42,10 @@ Pendiente de confirmar con el maestro: autoría y participación en cada proyect
 - Proceso: se conservan las imágenes de referencia de Corte, Pintura y Soldadura (etiquetadas) y debajo van los videos reales (carpeta `proceso/`): corte x2, pintura, cocción, encintado (foto) y soldadura. Corto cinematográfico `proceso/reel-proceso.mp4` (30 s, vertical) arriba de la sección. Instalación: pendiente de grabación real.
 - Respaldo del original: `RESPALDO_v11_original.zip` (fuera de esta carpeta).
 - Nada está publicado.
+
+## Cambios v13 (Fase 1 del refinamiento)
+- Quitada la regla CSS que pintaba de amarillo la primera letra de «El vitral religioso…» (la "E" ahora es marfil como el resto).
+- Presentación: cuerpo ligeramente menor en móvil, mejor separación entre párrafos, y los datos (35 años, Colombia, Estados Unidos, Panamá) en cuadrícula 2x2 en móvil / una fila en escritorio.
+- Guarda ornamental `guarda.svg`: extraída del vector original de `logo.svg` (mismos trazos, sin redibujar), en marfil al 50 % de opacidad. Se usa en 3 sitios: bajo el título de la filosofía, al comienzo de «El maestro» y encima del formulario de contacto. Clase CSS: `.orn` (+ `.sm` o `.mid`).
+- Corregido un detalle: la nota «Próximamente» de la instalación se superponía en móvil.
+- Fase 2 (película del proceso) NO se ha tocado: se conservan todos los videos individuales y el corto anterior.
