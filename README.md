@@ -39,6 +39,6 @@ Pendiente de confirmar con el maestro: autoría y participación en cada proyect
 - Nueva sección `#filosofia` con el texto textual "El arte del vitral: luz, arte y trascendencia" (ES/EN). El menú "El vitral" apunta ahí; `#editorial` se conserva.
 - Trayectoria: 35 años, Colombia · Estados Unidos · Panamá, especialidad religiosa (en `#presentacion` y `#maestro`). Equipo de trabajo descrito sin atribuir todo a Rubén.
 - 4 iglesias nuevas (cada una con 1 foto por ahora): `cajica`, `capilla-carcel-de-barne`, `duitama`, `florian` en `proyectos/` y `proyectos.js`. Para añadir fotos: copiar el archivo a su carpeta y agregar una línea en `photos`.
-- Proceso con material real (carpeta `proceso/`): corte (2 videos), pintura, cocción en horno, encintado con cinta de cobre (foto). Soldadura sigue con imagen de referencia etiquetada. Instalación: pendiente de grabación real.
+- Proceso: se conservan las imágenes de referencia de Corte, Pintura y Soldadura (etiquetadas) y debajo van los videos reales (carpeta `proceso/`): corte x2, pintura, cocción, encintado (foto) y soldadura. Corto cinematográfico `proceso/reel-proceso.mp4` (30 s, vertical) arriba de la sección. Instalación: pendiente de grabación real.
 - Respaldo del original: `RESPALDO_v11_original.zip` (fuera de esta carpeta).
 - Nada está publicado.
