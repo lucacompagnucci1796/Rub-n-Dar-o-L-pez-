@@ -34,3 +34,11 @@ No hay que tocar el diseño. Los datos desconocidos se dejan en `null` y la pág
 ## Estado
 Maqueta conceptual para presentar al maestro. No está lista para publicación definitiva.
 Pendiente de confirmar con el maestro: autoría y participación en cada proyecto, año, técnica y medidas, licencia de los clips de portada, correo de contacto y envío real del formulario.
+
+## Cambios v12 (sobre tu v11)
+- Nueva sección `#filosofia` con el texto textual "El arte del vitral: luz, arte y trascendencia" (ES/EN). El menú "El vitral" apunta ahí; `#editorial` se conserva.
+- Trayectoria: 35 años, Colombia · Estados Unidos · Panamá, especialidad religiosa (en `#presentacion` y `#maestro`). Equipo de trabajo descrito sin atribuir todo a Rubén.
+- 4 iglesias nuevas (cada una con 1 foto por ahora): `cajica`, `capilla-carcel-de-barne`, `duitama`, `florian` en `proyectos/` y `proyectos.js`. Para añadir fotos: copiar el archivo a su carpeta y agregar una línea en `photos`.
+- Proceso con material real (carpeta `proceso/`): corte (2 videos), pintura, cocción en horno, encintado con cinta de cobre (foto). Soldadura sigue con imagen de referencia etiquetada. Instalación: pendiente de grabación real.
+- Respaldo del original: `RESPALDO_v11_original.zip` (fuera de esta carpeta).
+- Nada está publicado.

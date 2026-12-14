@@ -90,4 +90,81 @@ window.PROYECTOS=[
      alt:{es:"Ventana de arco con Santa Laura Montoya, un ramo de flores, un bastón y una casa con balcón",en:"Arched window with Saint Laura Montoya, a bouquet of flowers, a staff and a balconied house"}}
   ]
 }
+,
+{
+  slug:"cajica",
+  folder:"proyectos/cajica/",
+  name:{es:"Cajicá",en:"Cajicá"},
+  place:{es:"Cajicá, Cundinamarca, Colombia",en:"Cajicá, Cundinamarca, Colombia"},
+  intro:{
+    es:"San José lleva al Niño en brazos por un paisaje de desierto, con pirámides al fondo. Un borde azul con cruces de vidrio dorado enmarca la escena. Fotografía tomada en el taller.",
+    en:"Saint Joseph carries the Child in his arms through a desert landscape, with pyramids in the distance. A blue border with golden glass crosses frames the scene. Photographed in the workshop."
+  },
+  cover:"01-san-jose-con-el-nino.jpg",coverPos:"50% 30%",coverLayout:"none",cardPos:"50% 30%",
+  ficha:{ church:null, year:null, technique:null, size:null, authorship:null },
+  photos:[
+    {f:"01-san-jose-con-el-nino.jpg",w:1200,h:1600,
+     t:{es:"San José con el Niño",en:"Saint Joseph with the Child"},
+     d:{es:"San José, con aureola, sostiene al Niño dormido sobre su pecho y lleva un cordel en la mano. Cielo azul, agua, pirámides y arbustos completan el paisaje.",en:"Saint Joseph, haloed, holds the sleeping Child against his chest and a cord in his hand. Blue sky, water, pyramids and shrubs complete the landscape."},
+     alt:{es:"Vitral de San José con el Niño en brazos, con pirámides al fondo y un borde azul con cruces",en:"Stained glass of Saint Joseph carrying the Child, with pyramids behind and a blue border with crosses"}}
+  ]
+}
+,
+{
+  slug:"capilla-carcel-de-barne",
+  folder:"proyectos/capilla-barne/",
+  name:{es:"Capilla de la Cárcel de Barne",en:"Chapel of the Barne Prison"},
+  place:{es:"Boyacá, Colombia",en:"Boyacá, Colombia"},
+  intro:{
+    es:"Una tira de vitral con la huida a Egipto: la Virgen sobre un burro y San José con el Niño en brazos, entre dos paneles azules con rombos de color.",
+    en:"A strip of stained glass showing the flight into Egypt: the Virgin on a donkey and Saint Joseph carrying the Child, between two blue panels with coloured diamonds."
+  },
+  cover:"01-huida-a-egipto.jpg",coverPos:"50% 50%",coverLayout:"none",cardPos:"50% 50%",
+  ficha:{ year:null, technique:null, size:null, authorship:null },
+  photos:[
+    {f:"01-huida-a-egipto.jpg",w:1600,h:720,
+     t:{es:"La huida a Egipto",en:"The flight into Egypt"},
+     d:{es:"La Virgen, con un saquito en las manos, va sobre un burro gris; San José camina a su lado con el Niño en brazos. Dos cintas con textos escritos enmarcan los extremos.",en:"The Virgin, holding a small bundle, rides a grey donkey; Saint Joseph walks beside her carrying the Child. Two ribbons with written texts frame the ends."},
+     alt:{es:"Vitral ancho de la huida a Egipto: la Virgen sobre un burro y San José con el Niño, con pirámides al fondo",en:"Wide stained-glass window of the flight into Egypt: the Virgin on a donkey and Saint Joseph with the Child, pyramids behind"}}
+  ]
+}
+,
+{
+  slug:"duitama",
+  folder:"proyectos/duitama/",
+  name:{es:"Duitama",en:"Duitama"},
+  place:{es:"Duitama, Boyacá, Colombia",en:"Duitama, Boyacá, Colombia"},
+  intro:{
+    es:"Un santo con hábito pardo recibe en la mano una paloma blanca y sostiene una flor, entre follaje verde y un cielo azul.",
+    en:"A saint in a brown habit receives a white dove in his hand and holds a flower, among green foliage and a blue sky."
+  },
+  cover:"01-san-francisco.jpg",coverPos:"50% 50%",coverLayout:"none",cardPos:"45% 50%",
+  ficha:{ church:null, year:null, technique:null, size:null, authorship:null },
+  photos:[
+    {f:"01-san-francisco.jpg",w:1600,h:721,
+     t:{es:"San Francisco",en:"Saint Francis"},
+     d:{es:"Con aureola y hábito pardo, mira la paloma que se posa en su mano. A los lados, hojas de vidrio verde y un ave roja entre las ramas.",en:"Haloed and in a brown habit, he looks at the dove resting on his hand. At the sides, leaves of green glass and a red bird among the branches."},
+     alt:{es:"Vitral de un santo con hábito pardo, una paloma en la mano y una flor, entre árboles verdes",en:"Stained glass of a saint in a brown habit with a dove on his hand and a flower, among green trees"}}
+  ]
+}
+,
+{
+  slug:"florian",
+  folder:"proyectos/florian/",
+  name:{es:"Florián",en:"Florián"},
+  place:{es:"Florián, Santander, Colombia",en:"Florián, Santander, Colombia"},
+  intro:{
+    es:"La presentación del Niño en el templo: San José con una paloma, la Virgen con el Niño, un sacerdote de barba larga y una mujer mayor, bajo un arco de piedra y una cortina morada.",
+    en:"The presentation of the Child in the temple: Saint Joseph with a dove, the Virgin with the Child, a long-bearded priest and an elderly woman, beneath a stone arch and a purple curtain."
+  },
+  cover:"01-presentacion-del-nino.jpg",coverPos:"50% 30%",coverLayout:"none",cardPos:"50% 35%",
+  ficha:{ church:null, year:null, technique:null, size:null, authorship:null },
+  photos:[
+    {f:"01-presentacion-del-nino.jpg",w:1200,h:1600,
+     t:{es:"La presentación del Niño en el templo",en:"The presentation of the Child in the temple"},
+     d:{es:"A la derecha, una mesa cubierta con una vela encendida. En la esquina inferior izquierda, una inscripción registra a los donantes de la obra.",en:"On the right, a draped table with a lit candle. In the lower left corner, an inscription records the donors of the work."},
+     alt:{es:"Vitral de la presentación del Niño: San José, la Virgen con el Niño, un sacerdote y una mujer mayor, junto a una mesa con una vela",en:"Stained glass of the presentation of the Child: Saint Joseph, the Virgin with the Child, a priest and an elderly woman, beside a table with a candle"}}
+  ]
+}
+
 ];

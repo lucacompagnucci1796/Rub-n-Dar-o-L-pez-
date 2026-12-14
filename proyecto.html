@@ -83,6 +83,13 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
 .lb-cap .tbc{max-width:62ch;line-height:1.5;letter-spacing:.04em;padding-inline:1rem}
 .nf{padding:10rem 0 6rem}
 
+
+/* portada sin imagen propia (obras con una sola fotografía): la luz del propio vitral, difuminada */
+.ph-text{padding:0;position:relative;min-height:64svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;background:var(--night)}
+.ph-text .bgb{position:absolute;inset:-8%;z-index:-2;background-size:cover;background-position:center;filter:blur(46px) saturate(1.35) brightness(.55)}
+.ph-text::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(6,8,5,.7),rgba(6,8,5,.15) 34%,rgba(6,8,5,.55) 70%,var(--night))}
+.ph-text .wrap{width:100%;max-width:1400px;padding-top:9rem;padding-bottom:clamp(3rem,8vh,5rem)}
+.ph-text .pintro{max-width:36em}
 @media (max-width:980px){
   .ph-tall{grid-template-columns:1fr}
   .ph-tall .im{order:-1;min-height:68svh}
@@ -162,23 +169,24 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
   var cur='es';
   var T={
     es:{back:'Iglesias',home:'Inicio',proj:'Proyecto',photos:'fotografías',gal:'Galería',galh:'Recorrido <em>fotográfico</em>',view:'Contemplar',
-        ficha:'Ficha del proyecto',place:'Lugar',year:'Año',tech:'Técnica',size:'Medidas',auth:'Autoría y participación',tbc:'Por confirmar con el maestro',
+        ficha:'Ficha del proyecto',church:'Iglesia',place:'Lugar',year:'Año',tech:'Técnica',size:'Medidas',auth:'Autoría y participación',tbc:'Por confirmar con el maestro',
         next:'Siguiente proyecto',ask:'Consultar por este proyecto',askp:'¿Desea conocer más de este proyecto o encargar uno similar?',wa:'Hola, quisiera consultar sobre el proyecto «%s».',
         nf:'No encontramos este proyecto.',nfp:'Vuelva a las iglesias para elegir uno.',close:'Cerrar',prev:'Anterior',nx:'Siguiente',dlg:'Obra ampliada',lead:'Proyecto en iglesia'},
     en:{back:'Churches',home:'Home',proj:'Project',photos:'photographs',gal:'Gallery',galh:'A <em>photographic</em> walk',view:'Contemplate',
-        ficha:'Project details',place:'Place',year:'Year',tech:'Technique',size:'Dimensions',auth:'Authorship and participation',tbc:'To be confirmed with the master',
+        ficha:'Project details',church:'Church',place:'Place',year:'Year',tech:'Technique',size:'Dimensions',auth:'Authorship and participation',tbc:'To be confirmed with the master',
         next:'Next project',ask:'Enquire about this project',askp:'Would you like to know more about this project, or commission a similar one?',wa:'Hello, I would like to ask about the project “%s”.',
         nf:'We could not find this project.',nfp:'Go back to the churches to choose one.',close:'Close',prev:'Previous',nx:'Next',dlg:'Enlarged work',lead:'Church project'}
   };
   function g(o){return o?(o[cur]||o.es):''}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function span(ar){return 5}
+  function cnt(n){return n===1?(cur==='en'?'1 photograph':'1 fotografía'):n+' '+T[cur].photos}
   function layout(ph){
     var out=[],i=0,k=0;
     while(i<ph.length){
       var a=ph[i],ar=a.w/a.h,b=ph[i+1];
       if(ar>1.15){out.push({p:a,i:i,st:'grid-column:1/-1',c:'wide'});i++;continue}
-      if(!b||b.w/b.h>1.15){var n=span(ar);out.push({p:a,i:i,st:'grid-column:'+(Math.floor((12-n)/2)+1)+'/span '+n,c:''});i++;continue}
+      if(!b||b.w/b.h>1.15){var n=(ph.length===1?7:span(ar));out.push({p:a,i:i,st:'grid-column:'+(Math.floor((12-n)/2)+1)+'/span '+n,c:''});i++;continue}
       var n1=span(ar),n2=span(b.w/b.h),alt=k%2,e2=alt?12:13;
       var off='margin-top:clamp(2rem,8vw,7rem)';
       out.push({p:a,i:i,st:'grid-column:1/span '+n1+(alt?';'+off:''),c:(a.w/a.h<.55?'narrow':'')});
@@ -201,21 +209,23 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
     var cover=F+proj.cover;
     var head='<p class="crumb"><a href="index.html">'+t.home+'</a><i></i><a href="index.html#iglesias">'+t.back+'</a><i></i><span>'+esc(name)+'</span></p>'
       +'<h1 class="pname">'+esc(name)+'</h1><p class="pplace">'+esc(place)+'</p><p class="pintro">'+esc(intro)+'</p>'
-      +'<div class="pmeta"><a class="btn ghost" href="#galeria">'+t.view+'</a><small>'+proj.photos.length+' '+t.photos+'</small></div>';
-    var hero=proj.coverLayout==='wide'
+      +'<div class="pmeta"><a class="btn ghost" href="#galeria">'+t.view+'</a><small>'+cnt(proj.photos.length)+'</small></div>';
+    var hero=proj.coverLayout==='none'
+      ?'<section class="ph-text"><div class="bgb" style="background-image:url(\''+cover+'\')"></div><div class="wrap">'+head+'</div></section>'
+      :proj.coverLayout==='wide'
       ?'<section class="ph-wide" style="--pos:'+proj.coverPos+'"><img src="'+cover+'" alt="'+esc(g(proj.photos[0].alt))+'"><div class="wrap">'+head+'</div></section>'
       :'<section class="ph-tall" style="--pos:'+proj.coverPos+'"><div class="tx">'+head+'</div><div class="im"><img src="'+cover+'" alt="'+esc(g(proj.photos[0].alt))+'"></div></section>';
     var fi=proj.ficha||{};
     function row(l,v){return '<div><dt>'+l+'</dt><dd'+(v?'':' class="tbc2"')+'>'+(v?esc(v):t.tbc)+'</dd></div>'}
     var ficha='<section class="pf"><div class="wrap rv"><h2>'+t.ficha+'</h2><dl class="fi">'
-      +'<div><dt>'+t.place+'</dt><dd>'+esc(place)+'</dd></div>'+row(t.year,fi.year)+row(t.tech,fi.technique)+row(t.size,fi.size)+row(t.auth,fi.authorship)+'</dl></div></section>';
+      +(('church' in fi)?row(t.church,fi.church):'')+'<div><dt>'+t.place+'</dt><dd>'+esc(place)+'</dd></div>'+row(t.year,fi.year)+row(t.tech,fi.technique)+row(t.size,fi.size)+row(t.auth,fi.authorship)+'</dl></div></section>';
     var items=layout(proj.photos).map(function(o){
       var p=o.p,no=('0'+(o.i+1)).slice(-2);
       return '<figure class="gi rv '+o.c+'" style="'+o.st+'" tabindex="0" role="button" data-full="'+F+p.f+'" data-pn="'+no+'">'
         +'<div class="fr"><img src="'+F+p.f+'" alt="'+esc(g(p.alt))+'" width="'+p.w+'" height="'+p.h+'" loading="lazy"><span class="see">'+t.view+'</span></div>'
         +'<figcaption><span class="n">'+no+'</span><span class="t ti">'+esc(g(p.t))+'</span><span class="d tbc">'+esc(g(p.d))+'</span></figcaption></figure>';
     }).join('');
-    var gal='<section class="gs" id="galeria"><div class="wrap"><div class="gs-h rv"><div><p class="eyebrow">'+t.gal+'</p><h2>'+t.galh+'</h2></div><span class="cnt">'+proj.photos.length+' '+t.photos+'</span></div><div class="gal">'+items+'</div></div></section>';
+    var gal='<section class="gs" id="galeria"><div class="wrap"><div class="gs-h rv"><div><p class="eyebrow">'+t.gal+'</p><h2>'+t.galh+'</h2></div><span class="cnt">'+cnt(proj.photos.length)+'</span></div><div class="gal">'+items+'</div></div></section>';
     var nx=P[(idx+1)%P.length];
     var waMsg=t.wa.replace('%s',name);
     var nextHtml=(P.length>1?'<a class="next" href="proyecto.html?p='+nx.slug+'"><span class="k">'+t.next+'</span><b>'+esc(g(nx.name))+'</b><span class="k">'+esc(g(nx.place))+'</span></a>':'<a class="next" href="index.html#iglesias"><span class="k">'+t.back+'</span><b>'+t.back+'</b></a>');
