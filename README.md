@@ -49,3 +49,7 @@ Pendiente de confirmar con el maestro: autoría y participación en cada proyect
 - Guarda ornamental `guarda.svg`: extraída del vector original de `logo.svg` (mismos trazos, sin redibujar), en marfil al 50 % de opacidad. Se usa en 3 sitios: bajo el título de la filosofía, al comienzo de «El maestro» y encima del formulario de contacto. Clase CSS: `.orn` (+ `.sm` o `.mid`).
 - Corregido un detalle: la nota «Próximamente» de la instalación se superponía en móvil.
 - Fase 2 (película del proceso) NO se ha tocado: se conservan todos los videos individuales y el corto anterior.
+
+## Cambios v14
+- «El arte del vitral: luz, arte y trascendencia»: añadida una banda con un detalle de un vitral del maestro (`obra-03.jpg`, Cristo resucitado), recortada y con bordes que se funden en el fondo oscuro.
+- Proceso: quitados los videos individuales de cada etapa. Queda un solo video (el corto del proceso, con controles y sin reproducción automática). Las etapas conservan las imágenes de referencia ya etiquetadas; Cocción y Encintado usan una foto fija real. Los archivos `proceso/clip1..5.mp4` se conservan en la carpeta por si se necesitan; ya no se cargan en la página.
