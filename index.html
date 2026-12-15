@@ -186,6 +186,41 @@ p{margin:0 0 1.2rem;max-width:62ch;color:var(--ivory-dim)}
 .filband img{width:100%;height:100%;object-fit:cover;object-position:50% 11%;display:block}
 .filband figcaption{margin-top:.9rem;text-align:center;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
 @media (max-width:760px){.filband div{aspect-ratio:4/3}.filband img{object-position:50% 20%}}
+
+/* v15: banderas */
+.fl{display:inline-block;width:1.2em;height:.8em;vertical-align:-.06em;margin-right:.4em;border-radius:1px;box-shadow:0 0 0 1px rgba(248,242,225,.28);background-position:center;background-size:cover;background-repeat:no-repeat}
+.fl-co{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3 2%22%3E%3Crect width=%223%22 height=%221%22 fill=%22%23FCD116%22/%3E%3Crect y=%221%22 width=%223%22 height=%22.5%22 fill=%22%23003893%22/%3E%3Crect y=%221.5%22 width=%223%22 height=%22.5%22 fill=%22%23CE1126%22/%3E%3C/svg%3E")}.fl-pa{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3 2%22%3E%3Crect width=%223%22 height=%222%22 fill=%22%23fff%22/%3E%3Crect x=%221.5%22 width=%221.5%22 height=%221%22 fill=%22%23D21034%22/%3E%3Crect y=%221%22 width=%221.5%22 height=%221%22 fill=%22%23005293%22/%3E%3Cpath d=%22M.75.2l.1.3h.3l-.25.18.1.3-.25-.18-.25.18.1-.3L.35.5h.3z%22 fill=%22%23005293%22/%3E%3Cpath d=%22M2.25 1.2l.1.3h.3l-.25.18.1.3-.25-.18-.25.18.1-.3-.25-.18h.3z%22 fill=%22%23D21034%22/%3E%3C/svg%3E")}.fl-us{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3.8 2%22%3E%3Crect y=%220.0000%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect y=%220.1538%22 width=%223.8%22 height=%220.1538%22 fill=%22%23fff%22/%3E%3Crect y=%220.3077%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect y=%220.4615%22 width=%223.8%22 height=%220.1538%22 fill=%22%23fff%22/%3E%3Crect y=%220.6154%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect y=%220.7692%22 width=%223.8%22 height=%220.1538%22 fill=%22%23fff%22/%3E%3Crect y=%220.9231%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect y=%221.0769%22 width=%223.8%22 height=%220.1538%22 fill=%22%23fff%22/%3E%3Crect y=%221.2308%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect y=%221.3846%22 width=%223.8%22 height=%220.1538%22 fill=%22%23fff%22/%3E%3Crect y=%221.5385%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect y=%221.6923%22 width=%223.8%22 height=%220.1538%22 fill=%22%23fff%22/%3E%3Crect y=%221.8462%22 width=%223.8%22 height=%220.1538%22 fill=%22%23B22234%22/%3E%3Crect width=%221.52%22 height=%221.077%22 fill=%22%233C3B6E%22/%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%220.25%22 cy=%220.22%22 r=%22.06%22/%3E%3Ccircle cx=%220.6%22 cy=%220.22%22 r=%22.06%22/%3E%3Ccircle cx=%220.95%22 cy=%220.22%22 r=%22.06%22/%3E%3Ccircle cx=%221.3%22 cy=%220.22%22 r=%22.06%22/%3E%3Ccircle cx=%220.42%22 cy=%220.45%22 r=%22.06%22/%3E%3Ccircle cx=%220.78%22 cy=%220.45%22 r=%22.06%22/%3E%3Ccircle cx=%221.13%22 cy=%220.45%22 r=%22.06%22/%3E%3Ccircle cx=%220.25%22 cy=%220.68%22 r=%22.06%22/%3E%3Ccircle cx=%220.6%22 cy=%220.68%22 r=%22.06%22/%3E%3Ccircle cx=%220.95%22 cy=%220.68%22 r=%22.06%22/%3E%3Ccircle cx=%221.3%22 cy=%220.68%22 r=%22.06%22/%3E%3Ccircle cx=%220.42%22 cy=%220.91%22 r=%22.06%22/%3E%3Ccircle cx=%220.78%22 cy=%220.91%22 r=%22.06%22/%3E%3Ccircle cx=%221.13%22 cy=%220.91%22 r=%22.06%22/%3E%3C/g%3E%3C/svg%3E")}
+.facts .paises::before{display:none}.facts .paises{display:flex;flex-wrap:wrap;gap:.5rem 0;align-items:center}
+.facts .paises span+span::before{content:"·";margin:0 .8rem;color:var(--sage)}
+.trayec .fl{width:1.05em;height:.72em;margin-right:.5rem}
+/* v15: acordeones */
+.acc{padding-block:0;scroll-margin-top:72px}
+.acc-h{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:1rem 1.6rem;width:100%;max-width:1240px;margin:0 auto;padding:clamp(1.5rem,3vw,2.2rem) max(16px,env(safe-area-inset-left,0px));cursor:pointer;border-top:1px solid var(--sage-line);color:var(--ivory)}
+.acc-h:focus-visible{outline:1px solid var(--glow);outline-offset:-6px}
+.acc-l{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.1}
+.acc-s{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);flex:1}
+.acc-i{position:relative;flex:none;width:34px;height:34px;border:1px solid var(--sage-line);border-radius:50%;align-self:center;transition:border-color .3s,rotate .45s}
+.acc-i::before,.acc-i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:var(--ivory);translate:-50% -50%;transition:rotate .45s}
+.acc-i::after{rotate:90deg}
+.acc-h:hover .acc-i{border-color:var(--glow)}
+.acc.open .acc-i::after{rotate:0deg}
+.acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1),visibility 0s .6s}
+.acc.open .acc-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1),visibility 0s}
+.acc-clip{min-height:0;overflow:hidden}
+.acc-pad{padding-block:clamp(1.5rem,5vw,4rem) clamp(4rem,10vw,8rem)}
+.acc .orn-sep{margin-top:0}
+@media (max-width:560px){.acc-s{display:none}.acc-h{justify-content:space-between}}
+/* v15: índice */
+.idx{background:var(--night);padding:0 0 clamp(2.5rem,6vw,4.5rem)}
+
+.idx-box{border-top:1px solid var(--sage-line);border-bottom:1px solid var(--sage-line);padding:1.4rem 0}
+.idx-t{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);margin:0 0 1rem}
+.idx ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:.6rem 2.6rem;counter-reset:ix}
+.idx li{counter-increment:ix}
+.idx a{display:inline-flex;gap:.7rem;align-items:baseline;color:var(--ivory);text-decoration:none;font-family:var(--display);font-size:1.12rem;padding:.2rem 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.idx a::before{content:counter(ix);font-family:var(--sans,inherit);font-size:.62rem;letter-spacing:.14em;color:var(--glow)}
+.idx a:hover,.idx a:focus-visible{border-bottom-color:var(--glow);outline:none}
+@media (max-width:760px){.idx ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.2rem}.idx a{font-size:1.05rem;padding:.45rem 0}}
 /* filosofía del vitral */
 .fil{position:relative;isolation:isolate;overflow:hidden;background:var(--night);padding:clamp(6rem,14vw,12rem) 0}
 .fil::before{content:"";position:absolute;inset:-10%;z-index:-1;background:radial-gradient(40% 45% at 18% 30%,rgba(217,164,91,.16),transparent 70%),radial-gradient(38% 45% at 85% 70%,rgba(70,104,170,.16),transparent 70%),radial-gradient(30% 35% at 60% 10%,rgba(150,50,40,.09),transparent 70%);animation:filglow 16s ease-in-out infinite alternate}
@@ -344,7 +379,7 @@ h1.hero-tag{line-height:1.3}
 @media (max-width:360px){.name{width:96px}.top .tools{gap:.6rem}}
 
 /* ---------- proyectos en iglesias ---------- */
-.igl{padding-block:clamp(4.5rem,10vw,8rem)}
+.igl{padding-block:clamp(4.5rem,10vw,8rem)}.igl.acc{padding-block:0}
 .pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,3.4vw,3.4rem);margin-top:3.2rem}
 .pc{display:block;text-decoration:none;color:inherit}
 .pc .ph{position:relative;overflow:hidden;aspect-ratio:4/5;background:#000;box-shadow:0 40px 90px -40px rgba(217,164,91,.22),0 0 0 1px rgba(248,242,225,.07)}
@@ -534,13 +569,23 @@ h1.hero-tag{line-height:1.3}
     </div>
     <div class="rv d1">
       <p class="lede" data-en="Rubén Darío López is a master stained-glass artist. He designs and creates windows for sacred spaces, architecture and private collections, with projects in different countries.">Rubén Darío López es maestro vitralista. Diseña y crea vitrales para espacios sagrados, arquitectura y colecciones privadas, con proyectos en diferentes países.</p>
-      <p class="lede" data-en="With 35 years of experience, he has made stained glass in Colombia, the United States and Panama. He creates religious, decorative and architectural windows; his specialty is religious windows.">Con 35 años de experiencia, ha realizado vitrales en Colombia, Estados Unidos y Panamá. Elabora vitrales religiosos, decorativos y arquitectónicos; su especialidad son los vitrales religiosos.</p>
-      <ul class="trayec"><li><b data-en="35 years">35 años</b><small data-en="of experience">de experiencia</small></li><li><b>Colombia</b></li><li><b data-en="United States">Estados Unidos</b></li><li><b>Panamá</b></li></ul>
+      <p class="lede" data-en="With 30 years of experience, he has made stained glass in <i class=&quot;fl fl-co&quot;></i>Colombia, <i class=&quot;fl fl-us&quot;></i>the United States and <i class=&quot;fl fl-pa&quot;></i>Panama. He creates religious, decorative and architectural windows; his specialty is religious windows.">Con 30 años de experiencia, ha realizado vitrales en <i class="fl fl-co"></i>Colombia, <i class="fl fl-us"></i>Estados Unidos y <i class="fl fl-pa"></i>Panamá. Elabora vitrales religiosos, decorativos y arquitectónicos; su especialidad son los vitrales religiosos.</p>
+      <ul class="trayec"><li><b data-en="30 years">30 años</b><small data-en="of experience">de experiencia</small></li><li><b><i class="fl fl-co"></i>Colombia</b></li><li><b><i class="fl fl-us"></i><span data-en="United States">Estados Unidos</span></b></li><li><b><i class="fl fl-pa"></i>Panamá</b></li></ul>
       <a class="btn ghost" style="margin-top:2rem" href="#portafolio" data-en="View portfolio">Ver portafolio</a>
     </div>
   </div>
   <figure class="wide rv"><div><img src="proyectos/catedral-chia/01-interior-nave.jpg" alt="Interior de la Catedral de Chía con vitrales iluminados" loading="lazy"></div><figcaption data-en="Chía Cathedral · interior with its stained-glass windows">Catedral de Chía · interior con sus vitrales</figcaption></figure>
 </section>
+
+<div class="idx" role="navigation" aria-label="Índice" id="indice"><div class="wrap"><div class="idx-box"><p class="idx-t" data-en="Contents">Índice</p><ol>
+  <li><a href="#filosofia" data-en="The art of stained glass">El arte del vitral</a></li>
+  <li><a href="#iglesias" data-en="Churches">Iglesias</a></li>
+  <li><a href="#proyectos" data-en="Works and projects">Obras y proyectos</a></li>
+  <li><a href="#portafolio" data-en="Portfolio">Portafolio</a></li>
+  <li><a href="#maestro" data-en="The master">El maestro</a></li>
+  <li><a href="#proceso" data-en="Creative process">Proceso creativo</a></li>
+  <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+</ol></div></div></div>
 
 <section class="fil" id="filosofia">
   <div class="wrap">
@@ -575,7 +620,9 @@ h1.hero-tag{line-height:1.3}
   </div>
 </section>
 
-<section class="igl lux" id="iglesias">
+<section class="igl lux acc" id="iglesias" >
+  <button type="button" class="acc-h" id="acch-iglesias" aria-expanded="false" aria-controls="accb-iglesias"><span class="acc-l" data-en="Churches">Iglesias</span><span class="acc-s" data-en="Church projects">Proyectos en iglesias</span><i class="acc-i" aria-hidden="true"></i></button>
+  <div class="acc-body" id="accb-iglesias" role="region" aria-labelledby="acch-iglesias"><div class="acc-clip"><div class="acc-pad">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Church projects">Proyectos en iglesias</p>
@@ -584,9 +631,12 @@ h1.hero-tag{line-height:1.3}
     </div>
     <div class="rv" id="iglCards"></div>
   </div>
+</div></div></div>
 </section>
 
-<section class="works alt" id="proyectos">
+<section class="works alt acc" id="proyectos" >
+  <button type="button" class="acc-h" id="acch-proyectos" aria-expanded="false" aria-controls="accb-proyectos"><span class="acc-l" data-en="Works and projects">Obras y proyectos</span><span class="acc-s" data-en="Dome, windows, skylight">Cúpula, ventanales, claraboya</span><i class="acc-i" aria-hidden="true"></i></button>
+  <div class="acc-body" id="accb-proyectos" role="region" aria-labelledby="acch-proyectos"><div class="acc-clip"><div class="acc-pad">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Works and projects">Obras y proyectos</p>
@@ -624,9 +674,12 @@ h1.hero-tag{line-height:1.3}
       </div>
     </article>
   </div>
+</div></div></div>
 </section>
 
-<section id="portafolio">
+<section class="acc" id="portafolio" >
+  <button type="button" class="acc-h" id="acch-portafolio" aria-expanded="false" aria-controls="accb-portafolio"><span class="acc-l" data-en="Portfolio">Portafolio</span><span class="acc-s" data-en="Figures and scenes">Figuras y escenas</span><i class="acc-i" aria-hidden="true"></i></button>
+  <div class="acc-body" id="accb-portafolio" role="region" aria-labelledby="acch-portafolio"><div class="acc-clip"><div class="acc-pad">
   <div class="wrap">
     <div class="head rv">
       <div>
@@ -655,10 +708,13 @@ h1.hero-tag{line-height:1.3}
     </div>
     </div>
   </div>
+</div></div></div>
 </section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="gothic" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,.4 C0,.22 .3,.07 .5,0 C.7,.07 1,.22 1,.4 L1,1 Z"/></clipPath></defs></svg>
-<section class="master alt" id="maestro">
+<section class="master alt acc" id="maestro" >
+  <button type="button" class="acc-h" id="acch-maestro" aria-expanded="false" aria-controls="accb-maestro"><span class="acc-l" data-en="The master">El maestro</span><span class="acc-s" data-en="Career and team">Trayectoria y equipo</span><i class="acc-i" aria-hidden="true"></i></button>
+  <div class="acc-body" id="accb-maestro" role="region" aria-labelledby="acch-maestro"><div class="acc-clip"><div class="acc-pad">
   <div class="orn-sep"><img class="orn mid" src="guarda.svg" alt="" aria-hidden="true"></div>
   <div class="wrap master-grid">
     <figure class="arch rv">
@@ -671,8 +727,8 @@ h1.hero-tag{line-height:1.3}
       <p class="lede" data-en="A master stained-glass artist with a significant career and projects in different countries.">Maestro vitralista con una trayectoria importante y proyectos en diferentes países.</p>
       <p class="lede" data-en="Rubén is the main designer and painter, and directs the development of the works. He also takes part in the cutting and soldering, which are done mainly by his work team." style="margin-top:1.2rem">Rubén es el diseñador y pintor principal, y dirige el desarrollo de las obras. También participa en el corte y la soldadura, que realiza principalmente su equipo de trabajo.</p>
       <ul class="facts">
-        <li data-en="35 years of experience">35 años de experiencia</li>
-        <li data-en="Colombia · United States · Panama">Colombia · Estados Unidos · Panamá</li>
+        <li data-en="30 years of experience">30 años de experiencia</li>
+        <li class="paises"><span><i class="fl fl-co"></i>Colombia</span><span><i class="fl fl-us"></i><span data-en="United States">Estados Unidos</span></span><span><i class="fl fl-pa"></i>Panamá</span></li>
         <li data-en="Specialty: religious stained glass">Especialidad: vitrales religiosos</li>
         <li data-en="Master stained-glass artist">Maestro vitralista</li>
         <li data-en="Projects in different countries">Proyectos en distintos países</li>
@@ -680,9 +736,12 @@ h1.hero-tag{line-height:1.3}
       </ul>
     </div>
   </div>
+</div></div></div>
 </section>
 
-<section id="proceso" class="lux">
+<section class="lux acc" id="proceso" >
+  <button type="button" class="acc-h" id="acch-proceso" aria-expanded="false" aria-controls="accb-proceso"><span class="acc-l" data-en="Creative process">Proceso creativo</span><span class="acc-s" data-en="From sketch to light">Del boceto a la luz</span><i class="acc-i" aria-hidden="true"></i></button>
+  <div class="acc-body" id="accb-proceso" role="region" aria-labelledby="acch-proceso"><div class="acc-clip"><div class="acc-pad">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow" data-en="Creative process">Proceso creativo</p>
@@ -723,6 +782,7 @@ h1.hero-tag{line-height:1.3}
     <figure class="final rv"><div><img src="proyectos/san-pablo/03-escena-pablo-caido.jpg" alt="Medallón de vitral instalado, Iglesia Congregación San Pablo" loading="lazy"></div>
       <figcaption><span class="num">VIII</span><h3 data-en="Installation">Instalación</h3><p data-en="Placement in the space and final adjustment.">Montaje en el espacio y ajuste final.</p><small data-en="Finished work: San Pablo Congregation Church, Bogotá">Obra terminada: Iglesia Congregación San Pablo, Bogotá</small><span class="pendnote" data-en="The recording of a real installation will be added soon.">Próximamente se incorporará el registro de una instalación real.</span></figcaption></figure>
   </div>
+</div></div></div>
 </section>
 
 <section class="contact" id="contacto">
@@ -898,6 +958,19 @@ h1.hero-tag{line-height:1.3}
     if(calm||!('IntersectionObserver' in window))return;
     var o=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
     vs.forEach(function(v){o.observe(v)});})();
+
+  /* v15: acordeones (varios pueden estar abiertos a la vez) */
+  (function(){
+    var accs=[].slice.call(document.querySelectorAll('section.acc'));
+    function setOpen(sec,open){sec.classList.toggle('open',open);var b=sec.querySelector('.acc-h');if(b)b.setAttribute('aria-expanded',open?'true':'false');
+      if(open){try{window.dispatchEvent(new Event('resize'))}catch(e){}}}
+    accs.forEach(function(sec){var b=sec.querySelector('.acc-h');b.addEventListener('click',function(){setOpen(sec,!sec.classList.contains('open'))})});
+    function openFor(hash){if(!hash||hash.length<2)return null;var t;try{t=document.querySelector(hash)}catch(e){return null}
+      if(!t)return null;var sec=t.closest&&t.closest('section.acc');if(sec)setOpen(sec,true);return sec}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;openFor(a.getAttribute('href'))},true);
+    window.addEventListener('hashchange',function(){var sec=openFor(location.hash);if(sec)setTimeout(function(){sec.scrollIntoView()},60)});
+    if(location.hash){var sec=openFor(location.hash);if(sec)setTimeout(function(){sec.scrollIntoView()},250)}
+  })();
 </script>
 </body>
 </html>

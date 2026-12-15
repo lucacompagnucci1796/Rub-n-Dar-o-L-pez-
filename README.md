@@ -53,3 +53,11 @@ Pendiente de confirmar con el maestro: autoría y participación en cada proyect
 ## Cambios v14
 - «El arte del vitral: luz, arte y trascendencia»: añadida una banda con un detalle de un vitral del maestro (`obra-03.jpg`, Cristo resucitado), recortada y con bordes que se funden en el fondo oscuro.
 - Proceso: quitados los videos individuales de cada etapa. Queda un solo video (el corto del proceso, con controles y sin reproducción automática). Las etapas conservan las imágenes de referencia ya etiquetadas; Cocción y Encintado usan una foto fija real. Los archivos `proceso/clip1..5.mp4` se conservan en la carpeta por si se necesitan; ya no se cargan en la página.
+
+## Cambios v15
+- **30 años** (antes 35) en la presentación (texto y dato destacado) y en la ficha de «El maestro».
+- **Banderas** vectoriales (Colombia, Estados Unidos, Panamá) junto al nombre de cada país: clases CSS `.fl .fl-co/.fl-us/.fl-pa` (SVG incrustado, sin servicios externos).
+- **Acordeones**: Iglesias, Obras y proyectos, Portafolio, El maestro y Proceso empiezan plegados; se pueden abrir varios a la vez. El contenido sigue en la página (no se elimina) y se abre con los botones, con el índice, con el menú o con un enlace `#seccion`. Para plegar otra sección: añadir la clase `acc` y el bloque `acc-h`/`acc-body` como en las existentes.
+- **Índice** bajo la presentación (`#indice`).
+- Respaldo del estado anterior: `RESPALDO_v14_estado_actual.zip`. Las páginas de las iglesias (`proyecto.html`, `proyectos.js`) no se tocaron.
+- Pendiente: franja de video entre Filosofía y El vitral (esperando clips y fuentes).
