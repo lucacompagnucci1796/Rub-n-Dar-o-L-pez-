@@ -104,7 +104,23 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
   .gi.r{align-self:flex-end}
   dl.fi div{grid-template-columns:1fr;gap:.2rem}
 }
-@media (prefers-reduced-motion:reduce){.ph-wide>img,.ph-tall .im img{animation:none}}
+@media (prefers-reduced-motion:reduce){.ph-wide>img,.ph-tall .im img,.ph-dome .dm img{animation:none}}
+
+/* ---------- v16: obra insignia (presentación editorial por capítulos) ---------- */
+.ph-dome{padding:0;position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;background:var(--night);isolation:isolate;overflow:hidden}
+.ph-dome::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 60% at 68% 50%,rgba(217,164,91,.2),transparent 70%),radial-gradient(ellipse 30% 40% at 80% 80%,rgba(62,98,184,.14),transparent)}
+.ph-dome .tx{padding:8rem clamp(1.5rem,4vw,4rem) clamp(3rem,8vh,5rem) max(16px,calc((100vw - 1400px)/2 + 16px));align-self:end}
+.ph-dome .dm{margin:0;padding:clamp(5.5rem,10vh,7rem) clamp(1rem,4vw,4rem) clamp(2rem,6vh,4rem) 0;cursor:zoom-in}
+.ph-dome .dm img{display:block;width:100%;max-height:84svh;object-fit:contain;filter:drop-shadow(0 0 80px rgba(217,164,91,.28));animation:kb 24s ease-out both}
+.ph-dome .eyebrow{color:var(--glow)}
+.ph-dome .pname{font-size:clamp(2.3rem,4.2vw,4.3rem);line-height:1.04}
+.ph-dome .pintro{font-size:clamp(1.15rem,1.6vw,1.45rem)}
+.chap{padding-block:clamp(3.5rem,8vw,7rem) 0}
+.chap-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem clamp(1.2rem,3vw,2.6rem);align-items:baseline;border-top:1px solid var(--sage-line);padding-top:clamp(1.6rem,3vw,2.4rem);margin-bottom:clamp(2.5rem,6vw,5rem)}
+.chap-h .cn{grid-row:1/3;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(3rem,7vw,6rem);line-height:.8;color:var(--glow)}
+.chap-h h2{margin:0}
+.chap-h p{margin:0;color:var(--ivory-dim);max-width:52ch}
+@media (max-width:980px){.ph-dome{grid-template-columns:1fr}.ph-dome .dm{order:-1;padding:5.5rem 16px 0}.ph-dome .dm img{max-height:62svh}.ph-dome .tx{padding:1.5rem max(16px,env(safe-area-inset-left,0px)) 3.5rem}}
 </style>
 </head>
 <body>
@@ -171,11 +187,13 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
     es:{back:'Iglesias',home:'Inicio',proj:'Proyecto',photos:'fotografías',gal:'Galería',galh:'Recorrido <em>fotográfico</em>',view:'Contemplar',
         ficha:'Ficha del proyecto',church:'Iglesia',place:'Lugar',year:'Año',tech:'Técnica',size:'Medidas',auth:'Autoría y participación',tbc:'Por confirmar con el maestro',
         next:'Siguiente proyecto',ask:'Consultar por este proyecto',askp:'¿Desea conocer más de este proyecto o encargar uno similar?',wa:'Hola, quisiera consultar sobre el proyecto «%s».',
-        nf:'No encontramos este proyecto.',nfp:'Vuelva a las iglesias para elegir uno.',close:'Cerrar',prev:'Anterior',nx:'Siguiente',dlg:'Obra ampliada',lead:'Proyecto en iglesia'},
+        nf:'No encontramos este proyecto.',nfp:'Vuelva a las iglesias para elegir uno.',close:'Cerrar',prev:'Anterior',nx:'Siguiente',dlg:'Obra ampliada',lead:'Proyecto en iglesia',
+        feat:'Obra destacada',chaps:{vistas:['La obra completa','La cúpula entera, vista desde abajo.'],detalles:['El rosetón central','La paloma en el centro de la cúpula.'],escenas:['Escenas y figuras','Algunos de los paneles que rodean el rosetón.']}},
     en:{back:'Churches',home:'Home',proj:'Project',photos:'photographs',gal:'Gallery',galh:'A <em>photographic</em> walk',view:'Contemplate',
         ficha:'Project details',church:'Church',place:'Place',year:'Year',tech:'Technique',size:'Dimensions',auth:'Authorship and participation',tbc:'To be confirmed with the master',
         next:'Next project',ask:'Enquire about this project',askp:'Would you like to know more about this project, or commission a similar one?',wa:'Hello, I would like to ask about the project “%s”.',
-        nf:'We could not find this project.',nfp:'Go back to the churches to choose one.',close:'Close',prev:'Previous',nx:'Next',dlg:'Enlarged work',lead:'Church project'}
+        nf:'We could not find this project.',nfp:'Go back to the churches to choose one.',close:'Close',prev:'Previous',nx:'Next',dlg:'Enlarged work',lead:'Church project',
+        feat:'Featured work',chaps:{vistas:['The whole work','The entire dome, seen from below.'],detalles:['The central rose window','The dove at the centre of the dome.'],escenas:['Scenes and figures','Some of the panels around the rose window.']}}
   };
   function g(o){return o?(o[cur]||o.es):''}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -204,13 +222,19 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
       return;
     }
     var name=g(proj.name),place=g(proj.place),intro=g(proj.intro),F=proj.folder;
-    document.title=name+' · '+place+' · Rubén Darío López';
-    var md=$('meta[name=description]');if(md)md.setAttribute('content',name+', '+place+'. '+intro);
+    document.title=name+(place?' · '+place:'')+' · Rubén Darío López';
+    var md=$('meta[name=description]');if(md)md.setAttribute('content',name+(place?', '+place:'')+'. '+intro);
     var cover=F+proj.cover;
+    // v16: miniatura ligera para la galería (NOMBRE-800.jpg); el visor abre la grande
+    function sm(f){return F+f.replace(/\.jpg$/,'-800.jpg')}
     var head='<p class="crumb"><a href="index.html">'+t.home+'</a><i></i><a href="index.html#iglesias">'+t.back+'</a><i></i><span>'+esc(name)+'</span></p>'
-      +'<h1 class="pname">'+esc(name)+'</h1><p class="pplace">'+esc(place)+'</p><p class="pintro">'+esc(intro)+'</p>'
+      +(proj.feature?'<p class="eyebrow">'+t.feat+'</p>':'')
+      +'<h1 class="pname">'+esc(name)+'</h1>'+(place?'<p class="pplace">'+esc(place)+'</p>':'')+'<p class="pintro">'+esc(intro)+'</p>'
       +'<div class="pmeta"><a class="btn ghost" href="#galeria">'+t.view+'</a><small>'+cnt(proj.photos.length)+'</small></div>';
-    var hero=proj.coverLayout==='none'
+    var p0=proj.photos[0];
+    var hero=proj.coverLayout==='feature'
+      ?'<section class="ph-dome"><div class="tx">'+head+'</div><figure class="dm" tabindex="0" role="button" aria-haspopup="dialog" aria-label="'+t.view+': '+esc(g(p0.t))+'" data-full="'+cover+'" data-pn="01"><img src="'+cover+'" alt="'+esc(g(p0.alt))+'" width="'+p0.w+'" height="'+p0.h+'"><span class="ti" hidden>'+esc(g(p0.t))+'</span><span class="tbc" hidden>'+esc(g(p0.d))+'</span></figure></section>'
+      :proj.coverLayout==='none'
       ?'<section class="ph-text"><div class="bgb" style="background-image:url(\''+cover+'\')"></div><div class="wrap">'+head+'</div></section>'
       :proj.coverLayout==='wide'
       ?'<section class="ph-wide" style="--pos:'+proj.coverPos+'"><img src="'+cover+'" alt="'+esc(g(proj.photos[0].alt))+'"><div class="wrap">'+head+'</div></section>'
@@ -218,17 +242,29 @@ dl.fi dd.tbc2{color:var(--ivory-dim);font-style:italic;font-family:var(--display
     var fi=proj.ficha||{};
     function row(l,v){return '<div><dt>'+l+'</dt><dd'+(v?'':' class="tbc2"')+'>'+(v?esc(v):t.tbc)+'</dd></div>'}
     var ficha='<section class="pf"><div class="wrap rv"><h2>'+t.ficha+'</h2><dl class="fi">'
-      +(('church' in fi)?row(t.church,fi.church):'')+'<div><dt>'+t.place+'</dt><dd>'+esc(place)+'</dd></div>'+row(t.year,fi.year)+row(t.tech,fi.technique)+row(t.size,fi.size)+row(t.auth,fi.authorship)+'</dl></div></section>';
-    var items=layout(proj.photos).map(function(o){
-      var p=o.p,no=('0'+(o.i+1)).slice(-2);
-      return '<figure class="gi rv '+o.c+'" style="'+o.st+'" tabindex="0" role="button" data-full="'+F+p.f+'" data-pn="'+no+'">'
-        +'<div class="fr"><img src="'+F+p.f+'" alt="'+esc(g(p.alt))+'" width="'+p.w+'" height="'+p.h+'" loading="lazy"><span class="see">'+t.view+'</span></div>'
+      +(('church' in fi)?row(t.church,fi.church):'')+row(t.place,place||null)+row(t.year,fi.year)+row(t.tech,fi.technique)+row(t.size,fi.size)+row(t.auth,fi.authorship)+'</dl></div></section>';
+    function figsHtml(list){return layout(list).map(function(o){
+      var p=o.p,n=proj.photos.indexOf(p),no=('0'+(n+1)).slice(-2);
+      return '<figure class="gi rv '+o.c+'" style="'+o.st+'" tabindex="0" role="button" aria-haspopup="dialog" aria-label="'+t.view+': '+esc(g(p.t))+'" data-full="'+F+p.f+'" data-pn="'+no+'">'
+        +'<div class="fr"><img src="'+sm(p.f)+'" alt="'+esc(g(p.alt))+'" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async"><span class="see">'+t.view+'</span></div>'
         +'<figcaption><span class="n">'+no+'</span><span class="t ti">'+esc(g(p.t))+'</span><span class="d tbc">'+esc(g(p.d))+'</span></figcaption></figure>';
-    }).join('');
-    var gal='<section class="gs" id="galeria"><div class="wrap"><div class="gs-h rv"><div><p class="eyebrow">'+t.gal+'</p><h2>'+t.galh+'</h2></div><span class="cnt">'+cnt(proj.photos.length)+'</span></div><div class="gal">'+items+'</div></div></section>';
+    }).join('')}
+    var gh='<div class="gs-h rv"><div><p class="eyebrow">'+t.gal+'</p><h2>'+t.galh+'</h2></div><span class="cnt">'+cnt(proj.photos.length)+'</span></div>';
+    var gal;
+    if(proj.feature){
+      // obra insignia: capítulos (la foto de portada ya está arriba y entra en el visor)
+      var ks=['vistas','detalles','escenas'],roman=['I','II','III'],ci2=0;
+      gal='<section class="gs" id="galeria"><div class="wrap">'+gh+ks.map(function(k){
+        var list=proj.photos.filter(function(p){return p.sec===k});if(!list.length)return '';
+        var c=t.chaps[k],r=roman[ci2++];
+        return '<div class="chap"><div class="chap-h rv"><span class="cn">'+r+'</span><h2>'+c[0]+'</h2><p>'+c[1]+'</p></div><div class="gal">'+figsHtml(list)+'</div></div>';
+      }).join('')+'</div></section>';
+    }else{
+      gal='<section class="gs" id="galeria"><div class="wrap">'+gh+'<div class="gal">'+figsHtml(proj.photos)+'</div></div></section>';
+    }
     var nx=P[(idx+1)%P.length];
     var waMsg=t.wa.replace('%s',name);
-    var nextHtml=(P.length>1?'<a class="next" href="proyecto.html?p='+nx.slug+'"><span class="k">'+t.next+'</span><b>'+esc(g(nx.name))+'</b><span class="k">'+esc(g(nx.place))+'</span></a>':'<a class="next" href="index.html#iglesias"><span class="k">'+t.back+'</span><b>'+t.back+'</b></a>');
+    var nextHtml=(P.length>1?'<a class="next" href="proyecto.html?p='+nx.slug+'"><span class="k">'+t.next+'</span><b>'+esc(g(nx.name))+'</b>'+(nx.place?'<span class="k">'+esc(g(nx.place))+'</span>':'')+'</a>':'<a class="next" href="index.html#iglesias"><span class="k">'+t.back+'</span><b>'+t.back+'</b></a>');
     var foot='<section class="pn"><div class="wrap rv">'+nextHtml+'<div class="ask"><p>'+t.askp+'</p><a class="btn" id="askwa" target="_blank" rel="noopener" href="https://wa.me/573103242302?text='+encodeURIComponent(waMsg)+'">'+t.ask+'</a></div></div></section>';
     app.innerHTML=hero+ficha+gal+foot;
     observe();

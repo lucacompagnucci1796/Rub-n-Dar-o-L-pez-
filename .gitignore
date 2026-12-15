@@ -1,0 +1,21 @@
+# --- Archivos que crea Windows ---
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Archivos que crea macOS (si alguien abre el proyecto en un Mac) ---
+.DS_Store
+
+# --- Temporales de editores y de Office ---
+~$*
+*.tmp
+*.swp
+
+# --- Restos de Python (si se ejecuta descargar_imagenes.py) ---
+__pycache__/
+*.pyc
+
+# --- Configuración personal de Claude Code ---
+# Solo se excluye este archivo; el resto de .claude/ (p. ej. launch.json) sí se registra.
+.claude/settings.local.json
