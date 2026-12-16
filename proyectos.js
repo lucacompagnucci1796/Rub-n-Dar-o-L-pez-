@@ -13,7 +13,7 @@ window.PROYECTOS=[{
   name:{es:"Cúpula para la Cripta, Casa Sacerdotal San Sulpicio",en:"Dome for the Crypt, San Sulpicio Priests’ House"},
   place:{es:"Bogotá, Colombia",en:"Bogotá, Colombia"},
   intro:{es:"Cúpula de vitral para la cripta de la Casa Sacerdotal San Sulpicio. En el centro, un rosetón con la paloma; a su alrededor, paneles con escenas y figuras, cada uno con su inscripción.",en:"A stained-glass dome for the crypt of the San Sulpicio Priests’ House. At its centre, a rose window with the dove; around it, panels with scenes and figures, each with its inscription."},
-  cover:"01-cupula-completa.jpg",coverPos:"50% 45%",coverLayout:"feature",cardPos:"50% 40%",feature:true,
+  cover:"01-cupula-completa.jpg",coverPos:"50% 45%",coverLayout:"feature",cardPos:"50% 40%",feature:true,cardVideo:"cupula-pieza.mp4",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-cupula-completa.jpg",w:1600,h:1600,sec:"hero",
@@ -219,7 +219,7 @@ window.PROYECTOS=[{
   name:{es:"Duitama",en:"Duitama"},
   place:{es:"Duitama, Boyacá, Colombia",en:"Duitama, Boyacá, Colombia"},
   intro:{es:"Una serie de vitrales horizontales colocados en lo alto del muro, con escenas figurativas.",en:"A series of horizontal windows set high on the wall, with figurative scenes."},
-  cover:"01-huida-a-egipto.jpg",coverPos:"50% 45%",coverLayout:"wide",cardPos:"50% 40%",
+  cover:"01-huida-a-egipto.jpg",coverPos:"50% 45%",coverLayout:"wide",card:"02-huida-detalle.jpg",cardPos:"50% 30%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-huida-a-egipto.jpg",w:1600,h:720,
@@ -331,7 +331,7 @@ window.PROYECTOS=[{
   name:{es:"Iglesia Santa Lucía",en:"Santa Lucía Church"},
   place:{es:"Chía, Cundinamarca, Colombia",en:"Chía, Cundinamarca, Colombia"},
   intro:{es:"Un vitral con una figura y una paloma, sobre la penumbra del muro.",en:"A window with a figure and a dove, against the dim wall."},
-  cover:"01-figura-con-paloma.jpg",coverPos:"50% 45%",coverLayout:"tall",cardPos:"50% 40%",
+  cover:"01-figura-con-paloma.jpg",coverPos:"50% 45%",coverLayout:"tall",cardPos:"2% 40%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-figura-con-paloma.jpg",w:1500,h:1500,
@@ -395,7 +395,7 @@ window.PROYECTOS=[{
   name:{es:"Parroquia La Castellana",en:"La Castellana Parish"},
   place:{es:"Bogotá, Colombia",en:"Bogotá, Colombia"},
   intro:{es:"Medallones, retratos y figuras de santos con sus inscripciones, en los muros de la nave.",en:"Medallions, portraits and figures of saints with their inscriptions, on the walls of the nave."},
-  cover:"01-medallon-paloma.jpg",coverPos:"50% 45%",coverLayout:"tall",cardPos:"50% 40%",
+  cover:"01-medallon-paloma.jpg",coverPos:"50% 45%",coverLayout:"tall",cardPos:"50% 6%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-medallon-paloma.jpg",w:1200,h:1600,
@@ -447,7 +447,7 @@ window.PROYECTOS=[{
   name:{es:"Parroquia San Viator",en:"San Viator Parish"},
   place:null,
   intro:{es:"Vitrales rectangulares de colores claros con retratos de santos y advocaciones de la Virgen, cada uno con su inscripción.",en:"Pale rectangular windows with portraits of saints and images of the Virgin, each with its inscription."},
-  cover:"01-interior.jpg",coverPos:"50% 45%",coverLayout:"wide",cardPos:"50% 40%",
+  cover:"01-interior.jpg",coverPos:"50% 45%",coverLayout:"wide",card:"06-virgen-de-las-lajas.jpg",cardPos:"50% 50%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-interior.jpg",w:1600,h:1200,
@@ -559,7 +559,7 @@ window.PROYECTOS=[{
   name:{es:"Tibaná",en:"Tibaná"},
   place:{es:"Tibaná, Boyacá, Colombia",en:"Tibaná, Boyacá, Colombia"},
   intro:{es:"Vitrales de arco con marcos azules en los muros de piedra de la iglesia.",en:"Arched windows with blue frames in the stone walls of the church."},
-  cover:"01-interior.jpg",coverPos:"50% 45%",coverLayout:"wide",cardPos:"50% 40%",
+  cover:"01-interior.jpg",coverPos:"50% 45%",coverLayout:"wide",card:"02-virgen-entre-rayos.jpg",cardPos:"50% 8%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-interior.jpg",w:1600,h:720,
@@ -603,7 +603,7 @@ window.PROYECTOS=[{
   name:{es:"Trujillo",en:"Trujillo"},
   place:{es:"Trujillo, Valle del Cauca, Colombia",en:"Trujillo, Valle del Cauca, Colombia"},
   intro:{es:"Un panel retrato con mitra y báculo, sobre un fondo de nubes azules.",en:"A portrait panel with mitre and crozier, against a background of blue clouds."},
-  cover:"01-retrato-detalle.jpg",coverPos:"50% 45%",coverLayout:"wide",cardPos:"50% 40%",
+  cover:"01-retrato-detalle.jpg",coverPos:"50% 45%",coverLayout:"wide",card:"02-retrato.jpg",cardPos:"38% 0%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-retrato-detalle.jpg",w:1600,h:1200,
@@ -663,7 +663,7 @@ window.PROYECTOS=[{
   name:{es:"Zetequira",en:"Zetequira"},
   place:{es:"Boyacá, Colombia",en:"Boyacá, Colombia"},
   intro:{es:"Un ventanal de tres lancetas con figuras, una paloma y ornamentos.",en:"A three-light window with figures, a dove and ornament."},
-  cover:"01-ventanal-triple.jpg",coverPos:"50% 45%",coverLayout:"tall",cardPos:"50% 40%",
+  cover:"01-ventanal-triple.jpg",coverPos:"50% 45%",coverLayout:"tall",cardPos:"50% 75%",
   ficha:{ year:null, technique:null, size:null, authorship:null },
   photos:[
     {f:"01-ventanal-triple.jpg",w:844,h:1600,

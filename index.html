@@ -514,6 +514,58 @@ h1.hero-tag{line-height:1.3}
 #iglesias::after{background:radial-gradient(ellipse 34% 30% at 26% 58%,rgba(217,164,91,.14),transparent),radial-gradient(ellipse 34% 30% at 76% 62%,rgba(66,104,184,.17),transparent)}
 #iglesias .pc .ph{box-shadow:0 0 110px -34px rgba(217,164,91,.45),0 0 0 1px rgba(248,242,225,.09)}
 #iglesias .pc .ph img{filter:brightness(1) saturate(1.08)}
+/* v17 mejora 2: Iglesias como galería de arte sacro (propuesta B, arquitectónica) */
+#iglesias .pc .ph::after{display:none}
+#iglesias .pc:focus-visible{outline:none}
+#iglesias .pc:focus-visible .ph{outline:2px solid var(--glow);outline-offset:5px}
+#iglesias .pc:not(.feat) .pk{color:#9aa28c}
+#iglesias .pc .pl{color:rgba(248,242,225,.8)}
+#iglesias .pcs{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.2rem,2.2vw,2.2rem);row-gap:clamp(2.2rem,3.6vw,3.2rem)}
+/* obra protagonista: doble arco ojival de oro envejecido; la fotografía se muestra entera, sin recortes */
+#iglesias .pc.feat{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;margin-bottom:clamp(.6rem,2vw,1.6rem)}
+#iglesias .pc.feat .ph{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;width:100%;max-width:540px;margin:0 auto}
+.igl-arco{clip-path:url(#gothic);background:rgba(176,141,87,.45);padding:1px}
+.igl-arco-gap{clip-path:url(#gothic);background:#070906;padding:6px}
+.igl-arco-in{clip-path:url(#gothic);background:linear-gradient(160deg,rgba(201,164,104,.9),rgba(140,112,70,.6) 50%,rgba(201,164,104,.75));padding:2px}
+.igl-nave{clip-path:url(#gothic);position:relative;aspect-ratio:1/1.1;background:radial-gradient(circle at 52% 58%,rgba(217,164,91,.13),rgba(217,164,91,.04) 45%,#050604 72%)}
+/* la pared beige se funde con el fondo: la máscara es opaca en todo el vitral (borde medido sobre la foto:
+   elipse para la mitad izquierda, círculo para la derecha) y solo difumina lo que queda fuera; la fotografía no se modifica */
+#iglesias .pc.feat .igl-nave img{inset:auto;left:6%;bottom:4%;width:88%;height:auto;aspect-ratio:1;object-fit:contain;transform:none;filter:none;box-shadow:none;
+  -webkit-mask-image:radial-gradient(ellipse 50.7% 52.6% at 51.25% 48.6%,#000 96%,transparent 100%),radial-gradient(ellipse 111.25% 55.6% at 7.5% 48.1%,#000 95.5%,transparent 100%);mask-image:radial-gradient(ellipse 50.7% 52.6% at 51.25% 48.6%,#000 96%,transparent 100%),radial-gradient(ellipse 111.25% 55.6% at 7.5% 48.1%,#000 95.5%,transparent 100%);-webkit-mask-size:100% 100%,50% 100%;mask-size:100% 100%,50% 100%;-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity 1.2s ease}
+/* recorrido en video (solo si puede reproducirse y sin movimiento reducido); la fotografía queda debajo como respaldo */
+.igl-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.igl-nave.vid-on .igl-vid{opacity:1}
+#iglesias .pc.feat .igl-nave.vid-on img{opacity:0}
+/* la tarjeta protagonista va dentro de una celda para que el botón de pausa no quede dentro del enlace */
+.feat-cell{grid-column:1/-1;position:relative}
+.igl-pausa{position:absolute;z-index:2;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(201,164,104,.6);background:rgba(5,6,4,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;cursor:pointer;opacity:.72;transition:opacity .4s,border-color .4s}
+.feat-cell.vid-ok .igl-pausa{display:flex}
+.igl-pausa:hover,.igl-pausa:focus-visible{opacity:1;border-color:var(--glow)}
+.igl-pausa:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.igl-pausa i{display:block;box-sizing:border-box;width:10px;height:12px;border-left:3px solid #ecdfc4;border-right:3px solid #ecdfc4}
+.igl-pausa.is-paused i{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #ecdfc4;margin-left:3px}
+@media (prefers-reduced-motion:reduce){.igl-vid,.igl-pausa{display:none!important}}
+#iglesias .pc.feat:hover .igl-nave img,#iglesias .pc.feat:focus-visible .igl-nave img{transform:none;filter:none}
+/* demás iglesias: arco de medio punto con filete dorado */
+#iglesias .pc:not(.feat) .ph{aspect-ratio:3/4.3;border:1px solid rgba(176,141,87,.78);padding:4px;background:#070906;border-radius:50vw 50vw 0 0;box-shadow:none}
+#iglesias .pc:not(.feat) .ph img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50vw 50vw 0 0}
+#iglesias .pc:not(.feat):hover .ph img,#iglesias .pc:not(.feat):focus-visible .ph img{transform:none}
+#iglesias .pc:not(.feat) .pt{text-align:center;justify-items:center;padding-top:1.1rem}
+#iglesias .pc:not(.feat) .pgo{display:none}
+#iglesias .pc:not(.feat) h3{font-size:clamp(1.3rem,1.8vw,1.6rem)}
+@media (max-width:980px){
+  #iglesias .pcs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #iglesias .pc.feat{grid-template-columns:1fr;justify-items:center}
+  #iglesias .pc.feat .pt{text-align:center;justify-items:center}
+  #iglesias .pc.feat .pgo{justify-content:center}
+}
+@media (max-width:560px){
+  #iglesias .pcs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:26px}
+  #iglesias .pc:not(.feat) h3{font-size:1.12rem;line-height:1.15}
+  #iglesias .pc:not(.feat) .pk{font-size:.54rem;letter-spacing:.2em}
+  #iglesias .pc:not(.feat) .pl{font-size:.66rem;letter-spacing:.08em}
+  #iglesias .pc:not(.feat) .pt{padding-top:.8rem;gap:.25rem}
+}
 
 /* 3. obras: un color de vitral detrás de cada pieza */
 #proyectos::after{background:
@@ -1022,10 +1074,39 @@ h1.hero-tag{line-height:1.3}
     box.innerHTML='<div class="pcs">'+P.map(function(p,i){
       var cv=(p.card||p.cover).replace(/\.jpg$/,'-800.jpg');   // v16: versión ligera para la tarjeta
       var ft=!!p.feature;
-      return '<a class="pc'+(ft?' feat':'')+' '+cls(p.slug)+'" data-k="'+p.slug+'" href="proyecto.html?p='+p.slug+'"><div class="ph"><img src="'+p.folder+cv+'" alt="'+esc(p.photos[0].alt[l])+'" loading="lazy" decoding="async" style="object-position:'+(p.cardPos||'50% 40%')+'"></div>'
-        +'<div class="pt"><span class="pk">'+(ft?t.ft:t.k+' '+('0'+(i+1)).slice(-2))+' · '+p.photos.length+' '+t.ph+'</span><h3>'+esc(p.name[l])+'</h3>'+(p.place?'<span class="pl">'+esc(p.place[l])+'</span>':'')+(ft&&p.intro?'<p class="pd">'+esc(p.intro[l])+'</p>':'')+'<span class="pgo">'+t.go+'</span></div></a>';
+      return (ft?'<div class="feat-cell">':'')+'<a class="pc'+(ft?' feat':'')+' '+cls(p.slug)+'" data-k="'+p.slug+'" href="proyecto.html?p='+p.slug+'"><div class="ph">'+(ft?'<div class="igl-arco"><div class="igl-arco-gap"><div class="igl-arco-in"><div class="igl-nave">':'')+'<img src="'+p.folder+cv+'" alt="'+esc(((p.card&&p.photos.filter(function(f){return f.f===p.card})[0])||p.photos[0]).alt[l])+'" loading="lazy" decoding="async" style="object-position:'+(p.cardPos||'50% 40%')+'">'+(ft&&p.cardVideo?'<video class="igl-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1" loop data-src="'+p.folder+p.cardVideo+'"></video>':'')+(ft?'</div></div></div></div>':'')+'</div>'
+        +'<div class="pt"><span class="pk">'+(ft?t.ft:t.k+' '+('0'+(i+1)).slice(-2))+' · '+p.photos.length+' '+t.ph+'</span><h3>'+esc(p.name[l])+'</h3>'+(p.place?'<span class="pl">'+esc(p.place[l])+'</span>':'')+(ft&&p.intro?'<p class="pd">'+esc(p.intro[l])+'</p>':'')+'<span class="pgo">'+t.go+'</span></div></a>'+(ft&&p.cardVideo?'<button type="button" class="igl-pausa"><i aria-hidden="true"></i></button>':'')+(ft?'</div>':'');
     }).join('')+'<div class="pcs-next '+cls('next')+'" data-k="next"><b>'+t.nx+'</b><span>'+t.nxp+'</span></div></div>';
     if(cio)Array.prototype.forEach.call(box.querySelectorAll('[data-k]:not(.in)'),function(n){cio.observe(n)});
+    vid();
+  }
+  // v17: pieza en video de la obra protagonista. Se descarga solo al acercarse (400 px), se reproduce únicamente
+  // mientras se ve, se pausa fuera de la pantalla o con la pestaña oculta, y el visitante puede pausarla.
+  // Con movimiento reducido, o si falla, queda la fotografía.
+  var vo=null,ro=null,userPaused=false,curGo=null;
+  document.addEventListener('visibilitychange',function(){if(curGo)curGo()});
+  function vid(){
+    if(vo){vo.disconnect();vo=null}if(ro){ro.disconnect();ro=null}curGo=null;
+    var v=box.querySelector('.igl-vid');if(!v)return;
+    var cell=box.querySelector('.feat-cell'),btn=cell.querySelector('.igl-pausa'),ph=cell.querySelector('.ph'),nave=v.parentNode;
+    if(still||!('IntersectionObserver' in window)){v.remove();if(btn)btn.remove();return}
+    var near=false,seen=false;
+    function label(){var en=document.documentElement.lang==='en';btn.setAttribute('aria-label',userPaused?(en?'Play video':'Reanudar el video'):(en?'Pause video':'Pausar el video'));btn.classList.toggle('is-paused',userPaused)}
+    function place(){var c=cell.getBoundingClientRect(),r=ph.getBoundingClientRect();if(!r.width)return;btn.style.left=Math.round(r.right-c.left-50)+'px';btn.style.top=Math.round(r.bottom-c.top-50)+'px'}
+    function go(){
+      if(near&&!v.src)v.src=v.getAttribute('data-src');
+      if(seen&&!userPaused&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(v.src&&!v.paused)v.pause();
+    }
+    curGo=go;
+    v.addEventListener('playing',function(){nave.classList.add('vid-on');cell.classList.add('vid-ok');place()});
+    v.addEventListener('error',function(){nave.classList.remove('vid-on');cell.classList.remove('vid-ok');v.remove();btn.remove();curGo=null});
+    btn.addEventListener('click',function(){userPaused=!userPaused;label();go()});
+    vo=new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen)near=true;go()})},{rootMargin:'0px'});
+    var vn=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near=true;go();vn.disconnect()}})},{rootMargin:'400px 0px'});
+    vn.observe(v);vo.observe(v);
+    if(userPaused)cell.classList.add('vid-ok');
+    if(window.ResizeObserver){ro=new ResizeObserver(place);ro.observe(cell)}else window.addEventListener('resize',place);
+    label();place();
   }
   draw();
   Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',draw)});
